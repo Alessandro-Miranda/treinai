@@ -9,8 +9,6 @@ export interface ISignInForm {
   password: FormControl<string>;
 }
 
-export type ISignInFormData = FormValue<ISignInForm>;
-
 export interface ISignUpForm {
   name: FormControl<string>;
   email: FormControl<string>;
@@ -18,4 +16,5 @@ export interface ISignUpForm {
   passwordConfirm: FormControl<string>;
 }
 
+export type ISignInFormData = FormValue<ISignInForm>;
 export type ISignUpFormData = FormValue<ISignUpForm>;
