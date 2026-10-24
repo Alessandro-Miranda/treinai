@@ -1,5 +1,5 @@
 import { initializeApp } from "firebase/app";
-import { connectAuthEmulator, getAuth } from "firebase/auth";
+import { browserLocalPersistence, connectAuthEmulator, getAuth, setPersistence } from "firebase/auth";
 import { environment } from "src/environments/environments";
 
 const firebaseConfig = {
@@ -20,3 +20,5 @@ if (!environment.production) {
     environment.emulators.auth.url
   )
 }
+
+await setPersistence(auth, browserLocalPersistence);
