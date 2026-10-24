@@ -1,9 +1,18 @@
+import { userAuthenticatedGuard } from '@/guards/auth/user-authenticated-guard';
 import { Routes } from '@angular/router';
 
 export const coachRoutes: Routes = [
   {
     path: '',
-    // AQUI DEVE TER UM GUARD PARA REDIRECIONAR PARA LOGIN
+    redirectTo: 'dashboard',
+    pathMatch: 'full'
+  },
+  {
+    path: 'dashboard',
+    canActivate: [userAuthenticatedGuard],
+    data: {
+      baseRoute: 'professor'
+    },
     loadComponent: () => import('./pages/dashboard/dashboard').then((m) => m.Dashboard),
   },
   {
