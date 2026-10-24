@@ -24,6 +24,10 @@
             required
           />
         </p-floatlabel>
+
+        @if (isNameInvalid()) {
+          <small class="error__message">O nome é obrigatório</small>
+        }
       </div>
       
       <div>
@@ -54,6 +58,7 @@
               pInputPassword
               variant="filled"
               fluid
+              [invalid]="isPasswordInvalid()"
               formControlName="password"
               id="password"
               required
@@ -93,3 +98,5 @@
 
   </div>
 </div>
+
+<p-toast />

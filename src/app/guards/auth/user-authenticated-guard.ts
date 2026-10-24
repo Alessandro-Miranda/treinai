@@ -1,3 +1,4 @@
+import { APP_PATHS } from '@/app.paths';
 import { auth } from '@/core/firebase/firebase.config';
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
@@ -11,7 +12,7 @@ export const userAuthenticatedGuard: CanActivateFn = (route, _state) => {
   console.log(user);
 
   if (!user) {
-    router.navigate([baseRoute, 'login']);
+    router.navigate([baseRoute, APP_PATHS.signIn]);
     return false;
   }
 
