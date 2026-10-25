@@ -1,0 +1,13 @@
+<p-floatlabel variant="in">
+  <label for="email">{{ label() }}</label>
+  <input
+    pInputText
+    variant="filled"
+    fluid
+    [invalid]="isInvalid()"
+    [formControl]="control()"
+    [id]="type()"
+    [type]="type()"
+    required
+  />
+</p-floatlabel>
