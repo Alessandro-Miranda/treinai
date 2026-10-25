@@ -51,7 +51,7 @@ module.exports = defineConfig([
           varsIgnorePattern: '^_',
           ignoreRestSiblings: true,
         },
-      ]
+      ],
     },
   },
   {
