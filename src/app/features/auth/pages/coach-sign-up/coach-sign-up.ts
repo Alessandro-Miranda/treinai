@@ -11,11 +11,6 @@ import {
 import { Router } from '@angular/router';
 import { MessageService } from 'primeng/api';
 import { ButtonDirective } from 'primeng/button';
-import { FloatLabel } from 'primeng/floatlabel';
-import { IconField } from 'primeng/iconfield';
-import { InputIcon } from 'primeng/inputicon';
-import { InputPassword } from 'primeng/inputpassword';
-import { InputText } from 'primeng/inputtext';
 import { ToastModule } from 'primeng/toast';
 import { InvalidFieldMessage } from '../../components/form/invalid-field-message/invalid-field-message';
 import { PasswordField } from '../../components/form/password-field/password-field';
@@ -26,11 +21,6 @@ import { Auth } from '../../services/auth';
 @Component({
   imports: [
     ReactiveFormsModule,
-    FloatLabel,
-    InputText,
-    IconField,
-    InputIcon,
-    InputPassword,
     ButtonDirective,
     ToastModule,
     TextField,
