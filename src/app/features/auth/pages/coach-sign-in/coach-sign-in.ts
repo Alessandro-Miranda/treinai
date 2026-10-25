@@ -1,3 +1,4 @@
+import { APP_PATHS } from '@/app.paths';
 import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { MessageService } from 'primeng/api';
@@ -31,7 +32,7 @@ export class CoachSignIn {
   }
 
   onNavigateToSignUp(): void {
-    void this._router.navigate(['/professor/cadastro']);
+    void this._router.navigate([APP_PATHS.coach.base, APP_PATHS.signUp]);
   }
 
   async onSignInWithGoogle() {
@@ -52,10 +53,11 @@ export class CoachSignIn {
     this._toastService.add({
       summary: 'Ops...',
       detail: errorMessage,
+      severity: 'error',
     });
   }
 
   private _navigateToDashboard(): void {
-    void this._router.navigate(['/professor/dashboard'], { replaceUrl: true });
+    void this._router.navigate([APP_PATHS.coach.dashboard], { replaceUrl: true });
   }
 }
