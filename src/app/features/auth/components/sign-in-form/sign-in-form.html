@@ -1,6 +1,5 @@
 <div class="signin-page">
   <div class="signin__form__container">
-
     <div class="signin__form__header">
       <div class="signin__form__header__icon">
         <i class="pi pi-sign-in"></i>
@@ -8,65 +7,62 @@
       <h1>Acesse sua conta</h1>
       <p>
         Não tem uma conta?
-        <a (click)="onNavigateToSignUp()" (keypress)="onNavigateToSignUp()" tabindex="1">
+        <a
+          (click)="onNavigateToSignUp()"
+          (keypress)="onNavigateToSignUp()"
+          tabindex="1"
+        >
           Cadastre-se
         </a>
       </p>
     </div>
 
-    <form  class="signin__form" [formGroup]="signInForm" (ngSubmit)="onSubmit()">
+    <form
+      class="signin__form"
+      [formGroup]="signInForm"
+      (ngSubmit)="onSubmit()"
+    >
       <div>
-        <p-floatlabel variant="in">
-          <label for="email">Email</label>
-          <input
-            pInputText
-            variant="filled"
-            fluid
-            [invalid]="isEmailInvalid()"
-            formControlName="email"
-            id="email"
-            type="email"
-            required
-          />
-        </p-floatlabel>
-
-        @if (isEmailInvalid()) {
-          <small class="error__message">O e-mail é obrigatório</small>
-        }
+        <app-text-field
+          label="E-mail"
+          [control]="email"
+          type="email"
+          [isInvalid]="isEmailInvalid()"
+        />
+        <app-invalid-field-message
+          [showMessage]="isEmailInvalid()"
+          message="O e-mail é obrigatório"
+        />
       </div>
 
-      <div>
-        <p-float-label variant="in">
-          <p-icon-field>
-            <p-inputicon class="pi pi-lock" />
-            <input
-              pInputPassword
-              variant="filled"
-              fluid
-              formControlName="password"
-              id="password"
-              required
-            />
-            <label pLabel for="password">Senha</label>
-          </p-icon-field>
-        </p-float-label>
+      <app-password-field
+        [control]="password"
+        [isInvalidField]="isPasswordInvalid()"
+      />
 
-        @if (isPasswordInvalid()) {
-          <small class="error__message">A senha é obrigatória</small>
-        }
-      </div>
-
-      <button pButton fluid type="submit">Entrar</button>
+      <button
+        pButton
+        fluid
+        type="submit"
+      >
+        Entrar
+      </button>
 
       <p-divider>
         <span>ou</span>
       </p-divider>
 
-      <button pButton variant="outlined" severity="contrast" fluid (click)="onSignInWithGoogle()">
+      <button
+        pButton
+        variant="outlined"
+        severity="contrast"
+        fluid
+        (click)="onSignInWithGoogle()"
+      >
         <i class="pi pi-google"></i>
         Continuar com Google
       </button>
     </form>
-
   </div>
 </div>
+<p-toast />
