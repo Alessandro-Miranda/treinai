@@ -36,10 +36,16 @@
         />
       </div>
 
-      <app-password-field
-        [control]="password"
-        [isInvalidField]="isPasswordInvalid()"
-      />
+      <div>
+        <app-password-field
+          [control]="password"
+          [isInvalid]="isPasswordInvalid()"
+        />
+        <app-invalid-field-message
+          [showMessage]="isPasswordInvalid()"
+          message="A senha é obrigatória"
+        />
+      </div>
 
       <button
         pButton

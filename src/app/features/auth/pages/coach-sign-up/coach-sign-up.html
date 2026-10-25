@@ -1,6 +1,5 @@
 <div class="signup-page">
   <div class="signup__form__container">
-
     <div class="signup__form__header">
       <div class="signup__form__header__icon">
         <i class="pi pi-user-plus"></i>
@@ -9,93 +8,75 @@
       <p>Crie, edite e gerencie o treino dos seus alunos</p>
     </div>
 
-    <form class="signup__form" [formGroup]="signUpForm" (ngSubmit)="onSubmit()">
+    <form
+      class="signup__form"
+      [formGroup]="signUpForm"
+      (ngSubmit)="onSubmit()"
+    >
       <div>
-        <p-floatlabel variant="in">
-          <label for="name">Nome</label>
-          <input
-            pInputText
-            variant="filled"
-            fluid
-            [invalid]="isNameInvalid()"
-            id="name"
-            type="text"
-            formControlName="name"
-            required
-          />
-        </p-floatlabel>
+        <app-text-field
+          label="Nome"
+          type="text"
+          id="name"
+          [control]="name"
+          [isInvalid]="isNameInvalid()"
+        />
 
-        @if (isNameInvalid()) {
-          <small class="error__message">O nome é obrigatório</small>
-        }
-      </div>
-      
-      <div>
-        <p-floatlabel variant="in">
-          <label for="email">Email</label>
-          <input
-            pInputText
-            variant="filled"
-            fluid
-            [invalid]="isEmailInvalid()"
-            formControlName="email"
-            id="email"
-            type="email"
-            required
-            />
-        </p-floatlabel>
-
-        @if (isEmailInvalid()) {
-          <small class="error__message">O e-mail é obrigatório</small>
-        }
+        <app-invalid-field-message
+          [showMessage]="isNameInvalid()"
+          message="O nome é obrigatório"
+        />
       </div>
 
       <div>
-        <p-float-label variant="in">
-          <p-icon-field>
-            <p-inputicon class="pi pi-lock" />
-            <input
-              pInputPassword
-              variant="filled"
-              fluid
-              [invalid]="isPasswordInvalid()"
-              formControlName="password"
-              id="password"
-              required
-            />
-            <label pLabel for="password">Senha</label>
-          </p-icon-field>
-        </p-float-label>
+        <app-text-field
+          label="E-mail"
+          type="email"
+          id="email"
+          [control]="email"
+          [isInvalid]="isEmailInvalid()"
+        />
 
-        @if (isPasswordInvalid()) {
-          <small class="error__message">A senha é obrigatória</small>
-        }
+        <app-invalid-field-message
+          [showMessage]="isEmailInvalid()"
+          message="O e-mail é obrigatório"
+        />
       </div>
 
       <div>
-        <p-float-label variant="in">
-          <p-icon-field>
-            <p-inputicon class="pi pi-lock" />
-            <input
-              pInputPassword
-              variant="filled"
-              fluid
-              formControlName="passwordConfirm"
-              id="password"
-              required
-            />
-            <label pLabel for="password">Confirme sua senha</label>
-          </p-icon-field>
-        </p-float-label>
-      
-        @if (isPasswordConfirmInvalid()) {
-          <small class="error__message">A senhas devem ser iguais</small>
-        }
+        <app-password-field
+          [control]="password"
+          [isInvalid]="isPasswordInvalid()"
+        />
+
+        <app-invalid-field-message
+          [showMessage]="isPasswordInvalid()"
+          message="A senha é obrigatória"
+        />
       </div>
 
-      <button pButton fluid type="submit">Cadastrar</button>
+      <div>
+        <app-password-field
+          label="Confirme sua senha"
+          id="password-confirm"
+          [control]="passwordConfirm"
+          [isInvalid]="isPasswordConfirmInvalid()"
+        />
+
+        <app-invalid-field-message
+          [showMessage]="isPasswordConfirmInvalid()"
+          message="A senhas devem ser iguais"
+        />
+      </div>
+
+      <button
+        pButton
+        fluid
+        type="submit"
+      >
+        Cadastrar
+      </button>
     </form>
-
   </div>
 </div>
 

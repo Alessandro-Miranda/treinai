@@ -17,6 +17,9 @@ import { InputIcon } from 'primeng/inputicon';
 import { InputPassword } from 'primeng/inputpassword';
 import { InputText } from 'primeng/inputtext';
 import { ToastModule } from 'primeng/toast';
+import { InvalidFieldMessage } from '../../components/form/invalid-field-message/invalid-field-message';
+import { PasswordField } from '../../components/form/password-field/password-field';
+import { TextField } from '../../components/form/text-field/text-field';
 import { ISignUpForm } from '../../models/IAuthForm';
 import { Auth } from '../../services/auth';
 
@@ -30,6 +33,9 @@ import { Auth } from '../../services/auth';
     InputPassword,
     ButtonDirective,
     ToastModule,
+    TextField,
+    InvalidFieldMessage,
+    PasswordField,
   ],
   providers: [MessageService],
   selector: 'app-coach-sign-up',
@@ -57,24 +63,36 @@ export class CoachSignUp {
     },
   );
 
+  get name() {
+    return this.signUpForm.controls.name;
+  }
+
+  get email() {
+    return this.signUpForm.controls.email;
+  }
+
+  get password() {
+    return this.signUpForm.controls.password;
+  }
+
+  get passwordConfirm() {
+    return this.signUpForm.controls.passwordConfirm;
+  }
+
   isNameInvalid() {
-    const name = this.signUpForm.controls.name;
-    return name.invalid && name.dirty;
+    return this.name.invalid && this.name.dirty;
   }
 
   isEmailInvalid() {
-    const email = this.signUpForm.controls.email;
-    return email.invalid && email.dirty;
+    return this.email.invalid && this.email.dirty;
   }
 
   isPasswordInvalid() {
-    const pwd = this.signUpForm.controls.password;
-    return pwd.invalid && pwd.dirty;
+    return this.password.invalid && this.password.dirty;
   }
 
   isPasswordConfirmInvalid() {
-    const pwdConfirm = this.signUpForm.controls.passwordConfirm;
-    const isPwdConfirmFilled = pwdConfirm.dirty || pwdConfirm.touched;
+    const isPwdConfirmFilled = this.passwordConfirm.dirty || this.passwordConfirm.touched;
     return this.signUpForm.hasError('passwordNotMatch') && isPwdConfirmFilled;
   }
 
