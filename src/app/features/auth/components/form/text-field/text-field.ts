@@ -12,5 +12,6 @@ export class TextField {
   label = input.required<string>();
   control = input.required<FormControl>();
   type = input.required<string>();
+  id = input.required<string>();
   isInvalid = input.required<boolean>();
 }

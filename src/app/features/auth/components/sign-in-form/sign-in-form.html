@@ -25,8 +25,9 @@
       <div>
         <app-text-field
           label="E-mail"
-          [control]="email"
           type="email"
+          id="email"
+          [control]="email"
           [isInvalid]="isEmailInvalid()"
         />
         <app-invalid-field-message
