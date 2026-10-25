@@ -9,7 +9,6 @@ export const userAuthenticatedGuard: CanActivateFn = (route, _state) => {
   const { baseRoute } = route.data as { baseRoute: string };
 
   const user = getCurrentUser();
-  console.log(user);
 
   if (!user) {
     router.navigate([baseRoute, APP_PATHS.signIn]);
@@ -20,6 +19,6 @@ export const userAuthenticatedGuard: CanActivateFn = (route, _state) => {
 };
 
 function getCurrentUser(): User | null {
-  const authState = auth
+  const authState = auth;
   return authState.currentUser;
 }
