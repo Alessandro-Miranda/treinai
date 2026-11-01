@@ -1,0 +1,217 @@
+<p-sidebar-layout>
+  <p-sidebar id="dashboard-items">
+    <p-sidebar-spacer />
+
+    <p-sidebar-aside>
+      <p-sidebar-panel>
+        <p-sidebar-header>
+          <p-sidebar-menu>
+            <p-sidebar-menu-item>
+              <button
+                pSidebarMenuButton
+                class="logo__container"
+              >
+                <img
+                  src="/images/logo-transparente.png"
+                  alt="Logo Treinaí"
+                />
+                <span>Treinaí</span>
+              </button>
+            </p-sidebar-menu-item>
+          </p-sidebar-menu>
+        </p-sidebar-header>
+
+        <p-sidebar-content>
+          <p-sidebar-group>
+            <p-sidebar-group-label>Navegação</p-sidebar-group-label>
+
+            <p-sidebar-group-content>
+              <p-sidebar-menu>
+                @for (item of dashboardItems; track item.label) {
+                  <p-sidebar-menu-item>
+                    <button
+                      pSidebarMenuButton
+                      [isActive]="item.isActive"
+                      [pTooltip]="item.label"
+                    >
+                      <i class="pi {{ item.icon }}"></i>
+                      <span>{{ item.label }}</span>
+                    </button>
+                  </p-sidebar-menu-item>
+                }
+              </p-sidebar-menu>
+            </p-sidebar-group-content>
+          </p-sidebar-group>
+        </p-sidebar-content>
+
+        <p-sidebar-footer>
+          <p-sidebar-menu>
+            <p-divider />
+
+            <p-sidebar-menu-item>
+              <button
+                pSidebarMenuButton
+                class="user-data"
+              >
+                @if (!user) {
+                  <p-skeleton
+                    shape="circle"
+                    size="3rem"
+                  />
+                  <div>
+                    <p-skeleton
+                      width="100%"
+                      borderRadius="4px"
+                    />
+                    <p-skeleton
+                      width="75%"
+                      borderRadius="4px"
+                    />
+                  </div>
+                } @else {
+                  <p-avatar
+                    [label]="user.nameLabel"
+                    [image]="user.profilePicture"
+                    shape="circle"
+                  />
+                  <div>
+                    <p>{{ user.name }}</p>
+                    <span>Professor</span>
+                  </div>
+                }
+              </button>
+            </p-sidebar-menu-item>
+
+            <p-divider />
+
+            <p-sidebar-menu-item>
+              <button
+                pSidebarMenuButton
+                class="sign-out"
+                (click)="onSignOut()"
+                pTooltip="Sair"
+              >
+                <i class="pi pi-sign-out"></i>
+                <span>Sair</span>
+              </button>
+            </p-sidebar-menu-item>
+          </p-sidebar-menu>
+        </p-sidebar-footer>
+
+        <!-- eslint-disable-next-line @angular-eslint/template/elements-content -->
+        <button pSidebarRail></button>
+      </p-sidebar-panel>
+    </p-sidebar-aside>
+  </p-sidebar>
+
+  <p-sidebar-main>
+    <header>
+      <button
+        pButton
+        pSidebarTrigger
+        pTooltip="Minimizar barra lateral"
+        target="dashboard-items"
+        severity="secondary"
+        text
+        size="small"
+      >
+        <i class="pi pi-sidebar"></i>
+      </button>
+    </header>
+
+    <div class="content">
+      <div>
+        <h1>Olá, {{ user?.name }}!</h1>
+        <p>Aqui está um resumo da sua jornada com seus alunos.</p>
+      </div>
+
+      <app-add-athlete-banner
+        title="Vamos evoluir juntos?"
+        class="add-athlete__main-banner__bg"
+      />
+
+      <div class="overview">
+        <p-card
+          header="3"
+          subheader="Alunos ativos"
+        >
+          <ng-template #header>
+            <span class="overview__icon">
+              <i class="pi pi-users"></i>
+            </span>
+          </ng-template>
+        </p-card>
+
+        <p-card
+          header="6"
+          subheader="Treinos Realizados"
+        >
+          <ng-template #header>
+            <span class="overview__icon">
+              <i class="pi pi-trophy"></i>
+            </span>
+          </ng-template>
+        </p-card>
+
+        <p-card
+          header="66,6%"
+          subheader="Aderência aos treinos"
+        >
+          <ng-template #header>
+            <span class="overview__icon">
+              <i class="pi pi-calendar"></i>
+            </span>
+          </ng-template>
+        </p-card>
+
+        <p-card
+          header="7.6"
+          subheader="RPF média dos treinos"
+        >
+          <ng-template #header>
+            <span class="overview__icon">
+              <i class="pi pi-chart-bar"></i>
+            </span>
+          </ng-template>
+        </p-card>
+      </div>
+
+      <div class="athletes-list">
+        <div class="athletes-list__header">
+          <h2>Seus alunos</h2>
+          <button
+            pButton
+            variant="link"
+          >
+            Ver todos
+            <i class="pi pi-arrow-right"></i>
+          </button>
+        </div>
+
+        <p-dataview
+          #dv
+          [value]="athletes"
+        >
+          <ng-template
+            #list
+            let-items
+          >
+            <div>
+              @for (item of items; track item.uid; let first = $first) {
+                <div>
+                  <p>{{ item.name }}</p>
+                </div>
+              }
+            </div>
+          </ng-template>
+
+          <ng-template #emptymessage>
+            <app-add-athlete-banner title="Ainda não tem alunos?" />
+          </ng-template>
+        </p-dataview>
+      </div>
+    </div>
+  </p-sidebar-main>
+</p-sidebar-layout>
+
+<p-toast />
