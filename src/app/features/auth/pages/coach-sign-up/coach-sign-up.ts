@@ -88,36 +88,44 @@ export class CoachSignUp {
 
   async onSubmit() {
     if (this.signUpForm.invalid) {
-      this._toastService.add({
-        summary: 'Dados inválidos',
-        detail: 'Preencha todos os campos obrigatórios e tente novamente',
-        severity: 'warn',
-      });
-      this.signUpForm.markAllAsTouched();
-      this.signUpForm.markAllAsDirty();
+      this._displayInvalidFormMessage();
       return;
     }
 
     try {
-      const data = this.signUpForm.getRawValue();
+      const { email, name, password } = this.signUpForm.getRawValue();
 
       const { user } = await this._authService.createAccountAndSigIn({
-        email: data.email,
-        name: data.name,
-        password: data.password,
+        email,
+        name,
+        password,
       });
 
       if (!user) throw new Error('Sign-up error');
 
       void this._router.navigate([APP_PATHS.coach.dashboard], { replaceUrl: true });
     } catch (err: unknown) {
-      const errorMessage = this._authService.mapErrorMessage(err);
-      this._toastService.add({
-        summary: 'Ops...',
-        detail: errorMessage,
-        severity: 'error',
-      });
+      this._displaySignUpErrorMessage(err);
     }
+  }
+
+  private _displayInvalidFormMessage() {
+    this._toastService.add({
+      summary: 'Dados inválidos',
+      detail: 'Preencha todos os campos obrigatórios e tente novamente',
+      severity: 'warn',
+    });
+    this.signUpForm.markAllAsTouched();
+    this.signUpForm.markAllAsDirty();
+  }
+
+  private _displaySignUpErrorMessage(error: unknown) {
+    const errorMessage = this._authService.mapErrorMessage(error);
+    this._toastService.add({
+      summary: 'Ops...',
+      detail: errorMessage,
+      severity: 'error',
+    });
   }
 
   private _passwordConfirmValidator(): ValidatorFn {
