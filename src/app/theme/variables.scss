@@ -1,42 +1,40 @@
 :root {
   /* Brand */
-  --ds-primary: #5F5AFA;
-  --ds-primary-hover: #5148E5;
-  --ds-primary-soft: #F4F3FF;
+  --ds-primary: #5f5afa;
+  --ds-primary-hover: #5148e5;
+  --ds-primary-soft: #f4f3ff;
+  --ds-primary-tint: #e3e3fe;
 
   /* Semantic colors */
-  --ds-positive: #B6FF3B;
-  --ds-motion: #55F0D6;
-  --ds-performance: #FF8A3D;
-  --ds-performance-support: #FFB36A;
+  --ds-positive: #b6ff3b;
+  --ds-positive-soft: #f3ffdb;
+
+  --ds-motion: #3dc7a1;
+  --ds-motion-soft: #f9fdfe;
+  --ds-motion-tint: #dbf7f1;
+
+  --ds-performance: #ff8a3d;
+  --ds-performance-soft: #fefbf9;
+  --ds-performance-tint: #feecdb;
+  --ds-performance-support: #ffb36a;
+  --ds-performance-support-soft: #fff4e8;
 
   // Information / Notifications
-  --ds-color-success: #3EE58C;
-  --ds-color-warning: #FFC857;
-  --ds-color-danger: #FF5D73;
-  --ds-color-info: #5DA9FF;
+  --ds-color-success: #3ee58c;
+  --ds-color-warning: #ffc857;
+  --ds-color-danger: #ff5d73;
+  --ds-color-info: #5da9ff;
 
   /* Semantic soft backgrounds */
-  --ds-positive-soft: #F3FFDB;
-  --ds-motion-soft: #E4FCF7;
-  --ds-performance-soft: #FFF0E5;
-  --ds-performance-support-soft: #FFF4E8;
 
   /* Surfaces */
-  --ds-background: #FAFAFC;
-  --ds-surface: #FFFFFF;
-  --ds-border: #E8EAF0;
+  --ds-background: #fafafc;
+  --ds-surface: #ffffff;
+  --ds-border: #e8eaf0;
 
   /* Text */
   --ds-text: #182133;
-  --ds-text-secondary: #737D91;
-
-  /* Layout */
-  --ds-radius-sm: 6px;
-  --ds-radius-md: 10px;
-  --ds-radius-lg: 16px;
-
-  --ds-content-gap: 24px;
+  --ds-text-secondary: #737d91;
 
   // Design system: typography
   --ds-font-family: 'Outfit', sans-serif;
@@ -61,6 +59,9 @@
   --ds-font-line-height-h2: 30px;
   --ds-font-line-height-h1: 38px;
   --ds-font-line-height-display: 44px;
+
+  /* Layout */
+  --ds-content-gap: 24px;
 
   // Design system: spacing
   --ds-spacing-1: 4px;
