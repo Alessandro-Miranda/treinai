@@ -5,7 +5,7 @@ import { MessageService } from 'primeng/api';
 import { ToastModule } from 'primeng/toast';
 import { SignInForm } from '../../components/sign-in-form/sign-in-form';
 import { ISignInFormData } from '../../models/IAuthForm';
-import { Auth } from '../../services/auth';
+import { Auth } from '../../services/auth/auth';
 
 @Component({
   imports: [SignInForm, ToastModule],
@@ -31,20 +31,23 @@ export class CoachSignIn {
     }
   }
 
-  onNavigateToSignUp(): void {
-    void this._router.navigate([APP_PATHS.coach.base, APP_PATHS.signUp]);
-  }
-
   async onSignInWithGoogle() {
     try {
       const { user } = await this._authService.socialSignIn();
 
       if (!user) throw new Error('Sign-in error');
 
+      await this._authService.createUserProfileOnFirestore(user);
+
       this._navigateToDashboard();
     } catch (err: unknown) {
       this._showErrorMessage(err);
+      console.error(err);
     }
+  }
+
+  onNavigateToSignUp(): void {
+    void this._router.navigate([APP_PATHS.coach.base, APP_PATHS.signUp]);
   }
 
   private _showErrorMessage(error: unknown) {

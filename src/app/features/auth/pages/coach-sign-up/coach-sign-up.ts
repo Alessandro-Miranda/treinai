@@ -16,7 +16,7 @@ import { InvalidFieldMessage } from '../../components/form/invalid-field-message
 import { PasswordField } from '../../components/form/password-field/password-field';
 import { TextField } from '../../components/form/text-field/text-field';
 import { ISignUpForm } from '../../models/IAuthForm';
-import { Auth } from '../../services/auth';
+import { Auth } from '../../services/auth/auth';
 
 @Component({
   imports: [
