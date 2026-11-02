@@ -12,6 +12,7 @@ firebase.config.ts
 /tmp
 /out-tsc
 /bazel-out
+/firebase-emulators-data
 
 # Node
 /node_modules
