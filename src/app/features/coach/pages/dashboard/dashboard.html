@@ -53,32 +53,10 @@
                 pSidebarMenuButton
                 class="user-data"
               >
-                @if (!user) {
-                  <p-skeleton
-                    shape="circle"
-                    size="3rem"
-                  />
-                  <div>
-                    <p-skeleton
-                      width="100%"
-                      borderRadius="4px"
-                    />
-                    <p-skeleton
-                      width="75%"
-                      borderRadius="4px"
-                    />
-                  </div>
-                } @else {
-                  <p-avatar
-                    [label]="user.nameLabel"
-                    [image]="user.profilePicture"
-                    shape="circle"
-                  />
-                  <div>
-                    <p>{{ user.name }}</p>
-                    <span>Professor</span>
-                  </div>
-                }
+                <app-user-avatar
+                  class="sidebar"
+                  [avatarData]="user"
+                />
               </button>
             </p-sidebar-menu-item>
 
@@ -132,7 +110,7 @@
 
       <div class="overview">
         <p-card
-          header="3"
+          [header]="amoutOfAthletes().toString()"
           subheader="Alunos ativos"
         >
           <ng-template #header>
@@ -190,17 +168,15 @@
 
         <p-dataview
           #dv
-          [value]="athletes"
+          [value]="athletes()"
         >
           <ng-template
             #list
             let-items
           >
             <div>
-              @for (item of items; track item.uid; let first = $first) {
-                <div>
-                  <p>{{ item.name }}</p>
-                </div>
+              @for (athlete of items; track athlete.uid; let first = $first) {
+                <app-user-avatar [avatarData]="athlete" />
               }
             </div>
           </ng-template>

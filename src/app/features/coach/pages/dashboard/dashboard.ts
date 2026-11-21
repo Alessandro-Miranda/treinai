@@ -1,19 +1,21 @@
 import { APP_PATHS } from '@/app.paths';
 import { auth } from '@/core/firebase/firebase.config';
-import { Component, inject, OnInit } from '@angular/core';
+import { IAthlete } from '@/models/IAthlete';
+import { IUserAvatar } from '@/models/IUserAvatar';
+import { UserAvatar } from '@/shared/components/user-avatar/user-avatar';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { signOut } from 'firebase/auth';
 import { MessageService } from 'primeng/api';
-import { AvatarModule } from 'primeng/avatar';
 import { ButtonDirective } from 'primeng/button';
 import { CardModule } from 'primeng/card';
 import { DataViewModule } from 'primeng/dataview';
 import { Divider } from 'primeng/divider';
 import { SidebarModule } from 'primeng/sidebar';
-import { SkeletonModule } from 'primeng/skeleton';
 import { ToastModule } from 'primeng/toast';
 import { TooltipModule } from 'primeng/tooltip';
 import { AddAthleteBanner } from '../../components/add-athlete-banner/add-athlete-banner';
+import { DashboardFacade } from '../../services/dashboard-facade';
 
 interface IDashboardItems {
   label: string;
@@ -21,24 +23,17 @@ interface IDashboardItems {
   isActive?: boolean;
 }
 
-interface IUser {
-  name: string;
-  nameLabel: string;
-  profilePicture?: string;
-}
-
 @Component({
   imports: [
     ButtonDirective,
     SidebarModule,
-    AvatarModule,
     Divider,
-    SkeletonModule,
     ToastModule,
     TooltipModule,
     CardModule,
     DataViewModule,
     AddAthleteBanner,
+    UserAvatar,
   ],
   providers: [MessageService],
   selector: 'app-dashboard',
@@ -48,40 +43,21 @@ interface IUser {
 export class Dashboard implements OnInit {
   private readonly _toastService = inject(MessageService);
   private readonly _router = inject(Router);
+  private readonly _dashboardFacade = inject(DashboardFacade);
 
   dashboardItems: IDashboardItems[] = [
     { label: 'Dashboard', icon: 'pi-home', isActive: true },
     { label: 'Alunos', icon: 'pi-users' },
   ];
 
-  athletes = [];
+  user: IUserAvatar | undefined = undefined;
 
-  user: IUser | undefined = undefined;
+  readonly athletes = signal<IAthlete[]>([]);
+  readonly amoutOfAthletes = computed(() => this.athletes().length);
 
   ngOnInit(): void {
-    this._getUserData();
-  }
-
-  private _getUserData() {
-    const user = auth.currentUser;
-
-    if (!user) return;
-
-    this.user = {
-      name: user.displayName ?? '',
-      nameLabel: this._createNameLabel(user.displayName),
-      profilePicture: user.photoURL ?? '',
-    };
-  }
-
-  private _createNameLabel(name: string | null) {
-    if (!name) return '';
-
-    const parts = name.split(' ');
-
-    const initials = parts.shift()!.charAt(0) + parts.shift()!.charAt(0);
-
-    return initials.toUpperCase();
+    this._setProfileData();
+    this._getAthletes();
   }
 
   onSignOut() {
@@ -89,12 +65,36 @@ export class Dashboard implements OnInit {
       .then(() => {
         void this._router.navigate([APP_PATHS.coach.base, APP_PATHS.signIn]);
       })
-      .catch(() => {
-        this._toastService.add({
-          summary: 'Ops...',
-          detail: 'Ocorreu um erro inesperado. Tente novamente!',
-          severity: 'error',
-        });
+      .catch((error) => {
+        this._displayErrorMessage('Ocorreu um erro inesperado. Tente novamente!', error);
       });
+  }
+
+  private _setProfileData() {
+    this.user = this._dashboardFacade.getProfileData();
+  }
+
+  private async _getAthletes() {
+    try {
+      const athletesList = await this._dashboardFacade.getAthletesList(this.user!.uid);
+
+      if (!athletesList) return;
+
+      this.athletes.set(athletesList);
+    } catch (error) {
+      this._displayErrorMessage(
+        'Não foi possível carregar os dados dos alunos. Tente novamente mais tarde!',
+        error,
+      );
+    }
+  }
+
+  private _displayErrorMessage(message: string, error?: unknown) {
+    console.error('[Dashboard] Error loading data', error);
+    this._toastService.add({
+      summary: 'Ops...',
+      detail: message,
+      severity: 'error',
+    });
   }
 }

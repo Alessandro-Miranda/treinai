@@ -42,51 +42,10 @@
 
 .p-sidebar[data-state='collapsed'] .p-sidebar-footer .user-data {
   padding: 1px;
-
-  .p-avatar {
-    font-size: 14px;
-    width: var(--p-avatar-width);
-    height: var(--p-avatar-height);
-  }
-}
-
-.p-avatar {
-  background-color: var(--ds-primary-soft);
-  padding: var(--ds-spacing-1);
-  font-weight: var(--ds-font-bold);
-  color: var(--ds-text-secondary);
-  width: var(--p-avatar-lg-width);
-  height: var(--p-avatar-lg-width);
 }
 
 .user-data {
-  display: flex;
-  flex-direction: row;
-  width: 100%;
   height: max-content;
-  gap: var(--ds-spacing-4);
-
-  .p-skeleton {
-    width: 33%;
-  }
-
-  div {
-    width: 66%;
-
-    & > *:not(:first-child) {
-      margin-top: var(--ds-spacing-1);
-    }
-  }
-
-  p {
-    font-weight: var(--ds-font-semibold);
-    color: var(--ds-text);
-  }
-
-  span:not(.p-avatar-label) {
-    font-size: var(--ds-font-size-caption);
-    color: var(--ds-text-secondary);
-  }
 }
 
 .sign-out {
