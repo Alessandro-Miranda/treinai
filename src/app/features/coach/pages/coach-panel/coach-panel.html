@@ -1,0 +1,96 @@
+<div class="coach-panel">
+  <p-drawer
+    [(visible)]="drawerVisible"
+    [modal]="false"
+    [closable]="false"
+    [dismissible]="false"
+    [style]="{ width: '18rem' }"
+    styleClass="coach-panel__drawer"
+  >
+    <ng-template #header>
+      <div class="coach-panel__logo">
+        <img
+          src="/images/logo-transparente.png"
+          alt="Logo Treinaí"
+        />
+        <span>Treinaí</span>
+      </div>
+    </ng-template>
+
+    <ng-template #content>
+      <nav
+        class="coach-panel__navigation"
+        aria-label="Navegação do painel"
+      >
+        <span class="coach-panel__section-label">Navegação</span>
+
+        @for (item of dashboardItems; track item.label) {
+          <button
+            type="button"
+            class="coach-panel__nav-item"
+            [class.coach-panel__nav-item--active]="item.isActive"
+            [pTooltip]="item.label"
+          >
+            <i
+              class="pi {{ item.icon }}"
+              aria-hidden="true"
+            ></i>
+            <span>{{ item.label }}</span>
+          </button>
+        }
+      </nav>
+    </ng-template>
+
+    <ng-template #footer>
+      <div class="coach-panel__footer">
+        <p-divider />
+
+        <div class="coach-panel__user">
+          <app-user-avatar [avatarData]="coach" />
+        </div>
+
+        <p-divider />
+
+        <button
+          type="button"
+          class="coach-panel__sign-out"
+          (click)="onSignOut()"
+          pTooltip="Sair"
+        >
+          <i
+            class="pi pi-sign-out"
+            aria-hidden="true"
+          ></i>
+          <span>Sair</span>
+        </button>
+      </div>
+    </ng-template>
+  </p-drawer>
+
+  <main
+    class="coach-panel__main"
+    [class.coach-panel__main--drawer-open]="drawerVisible"
+  >
+    <header class="coach-panel__header">
+      <button
+        pButton
+        type="button"
+        severity="secondary"
+        text
+        size="small"
+        [pTooltip]="drawerVisible ? 'Fechar menu' : 'Abrir menu'"
+        [attr.aria-label]="drawerVisible ? 'Fechar menu' : 'Abrir menu'"
+        (click)="drawerVisible = !drawerVisible"
+      >
+        <i
+          class="pi pi-bars"
+          aria-hidden="true"
+        ></i>
+      </button>
+    </header>
+
+    <router-outlet></router-outlet>
+  </main>
+
+  <p-toast />
+</div>

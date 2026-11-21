@@ -1,7 +1,7 @@
-import { auth } from '@/core/firebase/firebase.config';
 import { IAthlete } from '@/models/IAthlete';
-import { IUserAvatar } from '@/models/IUserAvatar';
 import { Firestore } from '@/services/firestore/firestore';
+import { IUserData } from '@/services/user/IUserData';
+import { User } from '@/services/user/user';
 import { UserAvatarUtils } from '@/shared/utils/user-avatar';
 import { inject, Service } from '@angular/core';
 import { IRelationship } from '../models/IRelationship';
@@ -9,18 +9,10 @@ import { IRelationship } from '../models/IRelationship';
 @Service()
 export class DashboardFacade {
   private readonly _firestoreService = inject(Firestore);
+  private readonly _userService = inject(User);
 
-  getProfileData(): IUserAvatar | undefined {
-    const user = auth.currentUser;
-
-    if (!user) return undefined;
-
-    return {
-      uid: user.uid,
-      name: user.displayName ?? '',
-      description: 'professor',
-      profilePicture: user.photoURL ?? '',
-    };
+  getCoachData(): IUserData | undefined {
+    return this._userService.getProfileData();
   }
 
   async getAthletesList(coachId: string): Promise<IAthlete[] | undefined> {

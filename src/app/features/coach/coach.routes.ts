@@ -5,16 +5,18 @@ import { Routes } from '@angular/router';
 export const coachRoutes: Routes = [
   {
     path: '',
-    redirectTo: 'dashboard',
+    redirectTo: 'painel',
     pathMatch: 'full',
   },
   {
-    path: 'dashboard',
+    path: 'painel',
     canActivate: [userAuthenticatedGuard],
     data: {
       baseRoute: APP_PATHS.coach.base,
     },
-    loadComponent: () => import('./pages/dashboard/dashboard').then((m) => m.Dashboard),
+    loadComponent: () => import('./pages/coach-panel/coach-panel').then((m) => m.CoachPanel),
+    loadChildren: () =>
+      import('./pages/coach-panel/coach-panel.routes').then((m) => m.coachPanelRoutes),
   },
   {
     path: APP_PATHS.signIn,

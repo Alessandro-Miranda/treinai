@@ -1,33 +1,21 @@
-import { APP_PATHS } from '@/app.paths';
-import { auth } from '@/core/firebase/firebase.config';
 import { IAthlete } from '@/models/IAthlete';
-import { IUserAvatar } from '@/models/IUserAvatar';
+import { IUserData } from '@/services/user/IUserData';
 import { UserAvatar } from '@/shared/components/user-avatar/user-avatar';
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
-import { Router } from '@angular/router';
-import { signOut } from 'firebase/auth';
 import { MessageService } from 'primeng/api';
 import { ButtonDirective } from 'primeng/button';
 import { CardModule } from 'primeng/card';
 import { DataViewModule } from 'primeng/dataview';
-import { Divider } from 'primeng/divider';
 import { SidebarModule } from 'primeng/sidebar';
 import { ToastModule } from 'primeng/toast';
 import { TooltipModule } from 'primeng/tooltip';
 import { AddAthleteBanner } from '../../components/add-athlete-banner/add-athlete-banner';
 import { DashboardFacade } from '../../services/dashboard-facade';
 
-interface IDashboardItems {
-  label: string;
-  icon: string;
-  isActive?: boolean;
-}
-
 @Component({
   imports: [
     ButtonDirective,
     SidebarModule,
-    Divider,
     ToastModule,
     TooltipModule,
     CardModule,
@@ -42,15 +30,9 @@ interface IDashboardItems {
 })
 export class Dashboard implements OnInit {
   private readonly _toastService = inject(MessageService);
-  private readonly _router = inject(Router);
   private readonly _dashboardFacade = inject(DashboardFacade);
 
-  dashboardItems: IDashboardItems[] = [
-    { label: 'Dashboard', icon: 'pi-home', isActive: true },
-    { label: 'Alunos', icon: 'pi-users' },
-  ];
-
-  user: IUserAvatar | undefined = undefined;
+  coachData: IUserData | undefined;
 
   readonly athletes = signal<IAthlete[]>([]);
   readonly amoutOfAthletes = computed(() => this.athletes().length);
@@ -60,23 +42,13 @@ export class Dashboard implements OnInit {
     this._getAthletes();
   }
 
-  onSignOut() {
-    signOut(auth)
-      .then(() => {
-        void this._router.navigate([APP_PATHS.coach.base, APP_PATHS.signIn]);
-      })
-      .catch((error) => {
-        this._displayErrorMessage('Ocorreu um erro inesperado. Tente novamente!', error);
-      });
-  }
-
   private _setProfileData() {
-    this.user = this._dashboardFacade.getProfileData();
+    this.coachData = this._dashboardFacade.getCoachData();
   }
 
   private async _getAthletes() {
     try {
-      const athletesList = await this._dashboardFacade.getAthletesList(this.user!.uid);
+      const athletesList = await this._dashboardFacade.getAthletesList(this.coachData!.uid);
 
       if (!athletesList) return;
 
