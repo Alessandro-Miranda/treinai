@@ -4,6 +4,7 @@ export const APP_PATHS = {
   signUp: 'cadastro',
   coach: {
     base: '/professor',
-    dashboard: '/professor/dashboard'
-  }
+    paine: '/professor/painel',
+    dashboard: '/professor/painel/dashboard',
+  },
 } as const;
