@@ -1,6 +1,6 @@
 import { APP_PATHS } from '@/app.paths';
 import { auth } from '@/core/firebase/firebase.config';
-import { IUserData } from '@/services/user/IUserData';
+import { IUserData } from '@/models/IUserData';
 import { User } from '@/services/user/user';
 import { UserAvatar } from '@/shared/components/user-avatar/user-avatar';
 import { Component, inject, OnInit } from '@angular/core';
@@ -20,15 +20,7 @@ interface IDashboardItems {
 }
 
 @Component({
-  imports: [
-    DrawerModule,
-    Tooltip,
-    Divider,
-    UserAvatar,
-    RouterOutlet,
-    Toast,
-    ButtonDirective,
-  ],
+  imports: [DrawerModule, Tooltip, Divider, UserAvatar, RouterOutlet, Toast, ButtonDirective],
   providers: [MessageService],
   selector: 'app-coach-panel',
   styleUrl: './coach-panel.scss',

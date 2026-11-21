@@ -1,5 +1,5 @@
 import { IAthlete } from '@/models/IAthlete';
-import { IUserData } from '@/services/user/IUserData';
+import { IUserData } from '@/models/IUserData';
 import { UserAvatar } from '@/shared/components/user-avatar/user-avatar';
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { MessageService } from 'primeng/api';

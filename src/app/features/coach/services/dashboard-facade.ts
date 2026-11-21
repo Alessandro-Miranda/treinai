@@ -1,6 +1,6 @@
 import { IAthlete } from '@/models/IAthlete';
+import { IUserData } from '@/models/IUserData';
 import { Firestore } from '@/services/firestore/firestore';
-import { IUserData } from '@/services/user/IUserData';
 import { User } from '@/services/user/user';
 import { UserAvatarUtils } from '@/shared/utils/user-avatar';
 import { inject, Service } from '@angular/core';

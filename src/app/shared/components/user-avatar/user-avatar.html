@@ -1,0 +1,27 @@
+@if (!avatarData()) {
+  <p-skeleton
+    shape="circle"
+    size="3rem"
+    width="33%"
+  />
+  <div>
+    <p-skeleton
+      width="100%"
+      borderRadius="4px"
+    />
+    <p-skeleton
+      width="75%"
+      borderRadius="4px"
+    />
+  </div>
+} @else {
+  <p-avatar
+    [label]="avatarLabel()"
+    [image]="avatarData()!.profilePicture"
+    shape="circle"
+  />
+  <div>
+    <p>{{ avatarData()!.name }}</p>
+    <span>Professor</span>
+  </div>
+}
