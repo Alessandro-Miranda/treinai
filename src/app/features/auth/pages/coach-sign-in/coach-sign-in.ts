@@ -37,7 +37,7 @@ export class CoachSignIn {
 
       if (!user) throw new Error('Sign-in error');
 
-      await this._authService.createUserProfileOnFirestore(user);
+      await this._authService.createUserProfileOnFirestore(user, 'coach');
 
       this._navigateToDashboard();
     } catch (err: unknown) {

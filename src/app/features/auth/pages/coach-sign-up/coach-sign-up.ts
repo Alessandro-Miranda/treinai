@@ -99,6 +99,7 @@ export class CoachSignUp {
         email,
         name,
         password,
+        role: 'coach',
       });
 
       if (!user) throw new Error('Sign-up error');

@@ -1,9 +1,9 @@
-import { DocumentData, PartialWithFieldValue, WhereFilterOp } from 'firebase/firestore';
+import { DocumentData, WhereFilterOp, WithFieldValue } from 'firebase/firestore';
 
-export interface IAddDocumentParams {
+export interface IAddDocumentParams<T extends DocumentData> {
   collection: string;
-  collectionId: string;
-  data: PartialWithFieldValue<DocumentData>;
+  collectionId?: string;
+  data: WithFieldValue<T>;
 }
 
 export interface IGetDocumentParams {
@@ -19,5 +19,5 @@ interface IQueryParam {
 
 export interface IFindAllParams {
   collection: string;
-  queryParams: IQueryParam;
+  queryParams: IQueryParam | IQueryParam[];
 }
