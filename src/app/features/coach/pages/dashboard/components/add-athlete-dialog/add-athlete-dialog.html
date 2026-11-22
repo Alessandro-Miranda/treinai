@@ -1,0 +1,168 @@
+<p-dialog
+  [(visible)]="isOpen"
+  [modal]="true"
+  [closable]="!isSubmitting()"
+  [closeOnEscape]="!isSubmitting()"
+  [draggable]="false"
+  [resizable]="false"
+  [style]="{ width: '32rem', maxWidth: 'calc(100vw - 2rem)' }"
+>
+  <ng-template #header>
+    <div class="add-athlete-dialog__header">
+      <div class="add-athlete-dialog__header-icon">
+        <i
+          class="pi pi-user-plus"
+          aria-hidden="true"
+        ></i>
+      </div>
+      <div class="add-athlete-dialog__header-content">
+        <h2>Adicionar aluno</h2>
+        <p>Preencha os dados para começar a acompanhar a evolução do aluno.</p>
+      </div>
+    </div>
+  </ng-template>
+
+  <form
+    class="add-athlete-dialog__form"
+    [formGroup]="addAthleteForm"
+    (ngSubmit)="addAthlete()"
+    [attr.aria-busy]="isSubmitting()"
+  >
+    <fieldset
+      class="add-athlete-dialog__fieldset"
+      [disabled]="isSubmitting()"
+    >
+      <div class="add-athlete-dialog__field">
+        <label
+          for="name"
+          pLabel
+        >
+          Nome completo
+        </label>
+        <input
+          pInputText
+          id="name"
+          formControlName="name"
+          [invalid]="isNameInvalid()"
+          name="name"
+          autocomplete="name"
+          placeholder="Ex.: Ana Souza"
+          required
+        />
+      </div>
+
+      <div class="add-athlete-dialog__field">
+        <label
+          for="email"
+          pLabel
+        >
+          E-mail
+        </label>
+        <input
+          pInputText
+          type="email"
+          formControlName="email"
+          id="email"
+          [invalid]="isEmailInvalid()"
+          name="email"
+          autocomplete="email"
+          placeholder="Ex.: ana@email.com"
+          required
+        />
+      </div>
+
+      <div class="add-athlete-dialog__actions">
+        <button
+          type="button"
+          pButton
+          variant="outlined"
+          severity="secondary"
+          (click)="isOpen.set(false)"
+        >
+          Cancelar
+        </button>
+
+        <button
+          type="submit"
+          pButton
+        >
+          @if (isSubmitting()) {
+            <p-progress-spinner
+              [style]="{ width: '1rem', height: '1rem' }"
+              strokeWidth="8"
+              ariaLabel="Adicionando aluno"
+            />
+            <span>Adicionando...</span>
+          } @else {
+            <i
+              class="pi pi-user-plus"
+              aria-hidden="true"
+            ></i>
+            <span>Adicionar aluno</span>
+          }
+        </button>
+      </div>
+    </fieldset>
+  </form>
+</p-dialog>
+
+<p-dialog
+  [(visible)]="isSuccessDialogOpen"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [style]="{ width: '32rem', maxWidth: 'calc(100vw - 2rem)' }"
+>
+  <ng-template #header>
+    <div class="add-athlete-dialog__header">
+      <div class="add-athlete-dialog__header-icon add-athlete-dialog__header-icon--success">
+        <i
+          class="pi pi-check"
+          aria-hidden="true"
+        ></i>
+      </div>
+      <div class="add-athlete-dialog__header-content">
+        <h2>Convite criado!</h2>
+        <p>Compartilhe o link abaixo com o aluno para que ele possa aceitar o convite.</p>
+      </div>
+    </div>
+  </ng-template>
+
+  <div class="add-athlete-dialog__success-content">
+    <span>Link do convite</span>
+    <code>{{ invitationUrl() }}</code>
+  </div>
+
+  <ng-template #footer>
+    <div class="add-athlete-dialog__actions">
+      <button
+        type="button"
+        pButton
+        variant="outlined"
+        severity="secondary"
+        (click)="copyInvitationLink()"
+      >
+        <i
+          class="pi pi-copy"
+          aria-hidden="true"
+        ></i>
+        Copiar link
+      </button>
+
+      <a
+        pButton
+        [href]="whatsAppUrl()"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <i
+          class="pi pi-whatsapp"
+          aria-hidden="true"
+        ></i>
+        Enviar pelo WhatsApp
+      </a>
+    </div>
+  </ng-template>
+</p-dialog>
+
+<p-toast />

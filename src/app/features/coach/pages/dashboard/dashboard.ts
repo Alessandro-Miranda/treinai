@@ -9,8 +9,8 @@ import { DataViewModule } from 'primeng/dataview';
 import { SidebarModule } from 'primeng/sidebar';
 import { ToastModule } from 'primeng/toast';
 import { TooltipModule } from 'primeng/tooltip';
-import { AddAthleteBanner } from '../../components/add-athlete-banner/add-athlete-banner';
 import { DashboardFacade } from '../../services/dashboard-facade';
+import { AddAthleteBanner } from './components/add-athlete-banner/add-athlete-banner';
 
 @Component({
   imports: [

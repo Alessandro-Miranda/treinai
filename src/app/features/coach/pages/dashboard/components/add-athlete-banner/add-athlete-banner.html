@@ -1,7 +1,7 @@
 <i class="pi pi-user-plus"></i>
 
 <div>
-  <h3>{{ title() }}</h3>
+  <h3>{{ bannerTitle() }}</h3>
   <p>
     Adicione seus alunos e comece a criar treinos personalizados para acompanhar o progresso deles.
   </p>
@@ -10,8 +10,11 @@
     pButton
     color="primary"
     class="add-button"
+    (click)="toggleAddAthleteDialog()"
   >
     <i class="pi pi-plus"></i>
     <span>Adicionar aluno</span>
   </button>
 </div>
+
+<app-add-athlete-dialog [(isOpen)]="openAddAthleteDialog" />

@@ -5,7 +5,7 @@
   </div>
 
   <app-add-athlete-banner
-    title="Vamos evoluir juntos?"
+    bannerTitle="Vamos evoluir juntos?"
     class="add-athlete__main-banner__bg"
   />
 
@@ -21,9 +21,10 @@
       </ng-template>
     </p-card>
 
+    <!-- @todo: implementar lógica para saber os ciclos de treinos finalizados -->
     <p-card
-      header="6"
-      subheader="Treinos Realizados"
+      header="Em breve"
+      subheader="Ciclos Finalizados"
     >
       <ng-template #header>
         <span class="overview__icon">
@@ -32,8 +33,9 @@
       </ng-template>
     </p-card>
 
+    <!-- @todo: Criar percentual de aderência aos treinos -->
     <p-card
-      header="66,6%"
+      header="Em breve"
       subheader="Aderência aos treinos"
     >
       <ng-template #header>
@@ -43,8 +45,9 @@
       </ng-template>
     </p-card>
 
+    <!-- @todo: criar lógica do RPE/RPF médios dos treinos -->
     <p-card
-      header="7.6"
+      header="Em breve"
       subheader="RPF média dos treinos"
     >
       <ng-template #header>
@@ -83,7 +86,7 @@
       </ng-template>
 
       <ng-template #emptymessage>
-        <app-add-athlete-banner title="Ainda não tem alunos?" />
+        <app-add-athlete-banner bannerTitle="Ainda não tem alunos?" />
       </ng-template>
     </p-dataview>
   </div>
