@@ -1,4 +1,4 @@
-import { IUserData } from '@/models/IUserData';
+import { IAuthenticatedUser } from '@/models/IUserData';
 import { UserAvatarUtils } from '@/shared/utils/user-avatar';
 import { Component, computed, input } from '@angular/core';
 import { AvatarModule } from 'primeng/avatar';
@@ -11,7 +11,7 @@ import { SkeletonModule } from 'primeng/skeleton';
   templateUrl: './user-avatar.html',
 })
 export class UserAvatar {
-  readonly avatarData = input<IUserData | undefined>();
+  readonly avatarData = input<IAuthenticatedUser | undefined>();
   readonly avatarLabel = computed(() =>
     UserAvatarUtils.createNameLabel(this.avatarData()?.name ?? ''),
   );

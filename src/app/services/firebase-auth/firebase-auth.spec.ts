@@ -1,12 +1,12 @@
 import { TestBed } from '@angular/core/testing';
-import { User } from './user';
+import { FirebaseAuth } from './firebase-auth';
 
-describe('User', () => {
-  let service: User;
+describe('FirebaseAuth', () => {
+  let service: FirebaseAuth;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(User);
+    service = TestBed.inject(FirebaseAuth);
   });
 
   it('should be created', () => {

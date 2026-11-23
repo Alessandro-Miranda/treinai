@@ -1,3 +1,4 @@
+import { InvalidFieldMessage } from '@/shared/components/invalid-field-message/invalid-field-message';
 import { Component, inject, output } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MessageService } from 'primeng/api';
@@ -9,8 +10,7 @@ import { InputIconModule } from 'primeng/inputicon';
 import { InputPasswordModule } from 'primeng/inputpassword';
 import { InputTextModule } from 'primeng/inputtext';
 import { ToastModule } from 'primeng/toast';
-import { ISignInForm, ISignInFormData } from '../../models/IAuthForm';
-import { InvalidFieldMessage } from '../form/invalid-field-message/invalid-field-message';
+import { ISignInForm, ISignInFormData } from '../../../../services/firebase-auth/models/IAuthForm';
 import { PasswordField } from '../form/password-field/password-field';
 import { TextField } from '../form/text-field/text-field';
 

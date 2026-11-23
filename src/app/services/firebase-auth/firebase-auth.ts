@@ -1,5 +1,5 @@
 import { auth } from '@/core/firebase/firebase.config';
-import { Firestore } from '@/services/firestore/firestore';
+import { IAuthenticatedUser } from '@/models/IUserData';
 import { inject, Service } from '@angular/core';
 import { FirebaseError } from 'firebase/app';
 import {
@@ -10,11 +10,24 @@ import {
   updateProfile,
   User,
 } from 'firebase/auth';
-import { ISignInFormData, ISignUpFormData } from '../../models/IAuthForm';
+import { Firestore } from '../firestore/firestore';
+import { ISignInFormData, ISignUpFormData, UserType } from './models/IAuthForm';
 
 @Service()
-export class Auth {
+export class FirebaseAuth {
   private readonly _firestoreService = inject(Firestore);
+
+  getCurrentUser(): IAuthenticatedUser | undefined {
+    const user = auth.currentUser;
+
+    if (!user) return undefined;
+
+    return {
+      uid: user.uid,
+      name: user.displayName ?? '',
+      profilePicture: user.photoURL || undefined,
+    };
+  }
 
   async socialSignIn() {
     const provider = new GoogleAuthProvider();
@@ -27,14 +40,14 @@ export class Auth {
   }
 
   async createAccountAndSigIn(data: Omit<ISignUpFormData, 'passwordConfirm'>) {
-    const { email, name, password } = data;
+    const { email, name, password, role } = data;
     const { user } = await createUserWithEmailAndPassword(auth, email, password);
 
     if (!user) throw new Error('An error has occured creating an account');
 
     await this._updateUserDisplayName(user, name);
 
-    await this.createUserProfileOnFirestore(user);
+    await this.createUserProfileOnFirestore(user, role);
 
     return this.performSignInWithEmailAndPassword({
       email,
@@ -42,14 +55,14 @@ export class Auth {
     });
   }
 
-  async createUserProfileOnFirestore(user: User) {
+  async createUserProfileOnFirestore(user: User, role: UserType) {
     return this._firestoreService.addDocument({
-      collection: 'coach',
+      collection: 'users',
       collectionId: user.uid,
       data: {
         name: user.displayName,
         email: user.email,
-        active: true,
+        role,
       },
     });
   }

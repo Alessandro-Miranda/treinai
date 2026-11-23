@@ -1,11 +1,11 @@
 import { APP_PATHS } from '@/app.paths';
+import { FirebaseAuth } from '@/services/firebase-auth/firebase-auth';
 import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { MessageService } from 'primeng/api';
 import { ToastModule } from 'primeng/toast';
+import { ISignInFormData } from '../../../../services/firebase-auth/models/IAuthForm';
 import { SignInForm } from '../../components/sign-in-form/sign-in-form';
-import { ISignInFormData } from '../../models/IAuthForm';
-import { Auth } from '../../services/auth/auth';
 
 @Component({
   imports: [SignInForm, ToastModule],
@@ -15,7 +15,7 @@ import { Auth } from '../../services/auth/auth';
   templateUrl: './coach-sign-in.html',
 })
 export class CoachSignIn {
-  private readonly _authService = inject(Auth);
+  private readonly _authService = inject(FirebaseAuth);
   private readonly _router = inject(Router);
   private readonly _toastService = inject(MessageService);
 

@@ -4,3 +4,11 @@ export interface IAthlete {
   email: string;
   profilePicture?: string;
 }
+
+export interface IAthleteInvitation {
+  name: string;
+  email: string;
+  coachId: string;
+  status: 'pending' | 'accepted';
+  athleteId?: string;
+}

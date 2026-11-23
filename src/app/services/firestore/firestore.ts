@@ -12,9 +12,15 @@ import {
   limit,
   query,
   setDoc,
+  updateDoc,
   where,
 } from 'firebase/firestore';
-import { IAddDocumentParams, IFindAllParams, IGetDocumentParams } from './models/IFirestore';
+import {
+  IAddDocumentParams,
+  IFindAllParams,
+  IGetDocumentParams,
+  IUpdateDocParams,
+} from './models/IFirestore';
 
 @Service()
 export class Firestore {
@@ -26,7 +32,7 @@ export class Firestore {
     data,
   }: IAddDocumentParams<T>): Promise<string> {
     if (collectionId) {
-      const docRef = this._getDocRef<T>({ collection, collectionId });
+      const docRef = this._getDocRef<T>({ collection, documentId: collectionId });
       return setDoc(docRef, data).then(() => docRef.id);
     }
 
@@ -35,9 +41,9 @@ export class Firestore {
 
   async getDocument<T extends DocumentData>({
     collection,
-    collectionId,
+    documentId,
   }: IGetDocumentParams): Promise<T | undefined> {
-    const docRef = this._getDocRef<T>({ collection, collectionId });
+    const docRef = this._getDocRef<T>({ collection, documentId });
     const docSnapshot = await getDoc(docRef);
 
     if (!docSnapshot.exists()) return undefined;
@@ -68,6 +74,16 @@ export class Firestore {
     return { uid: document.id, ...(document.data() as T) };
   }
 
+  async update<T extends DocumentData>({
+    collection,
+    data,
+    documentId,
+  }: IUpdateDocParams<T>): Promise<void> {
+    const docRef = this._getDocRef({ collection, documentId });
+
+    return updateDoc(docRef, { ...data });
+  }
+
   private _getCollectionRef(collectionPath: string) {
     return collection(this._db, collectionPath);
   }
@@ -75,15 +91,13 @@ export class Firestore {
   private _getWhereConstraints(queryParams: IFindAllParams['queryParams']) {
     const filters = Array.isArray(queryParams) ? queryParams : [queryParams];
 
-    return filters.map(({ fieldPath, operator, value }) =>
-      where(fieldPath, operator, value),
-    );
+    return filters.map(({ fieldPath, operator, value }) => where(fieldPath, operator, value));
   }
 
   private _getDocRef<T extends DocumentData>({
     collection,
-    collectionId,
+    documentId,
   }: IGetDocumentParams): DocumentReference<T, DocumentData> {
-    return doc(this._db, collection, collectionId) as DocumentReference<T, DocumentData>;
+    return doc(this._db, collection, documentId) as DocumentReference<T, DocumentData>;
   }
 }

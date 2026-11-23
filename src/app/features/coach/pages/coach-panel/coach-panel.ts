@@ -1,7 +1,7 @@
 import { APP_PATHS } from '@/app.paths';
 import { auth } from '@/core/firebase/firebase.config';
-import { IUserData } from '@/models/IUserData';
-import { User } from '@/services/user/user';
+import { IAuthenticatedUser } from '@/models/IUserData';
+import { FirebaseAuth } from '@/services/firebase-auth/firebase-auth';
 import { UserAvatar } from '@/shared/components/user-avatar/user-avatar';
 import { Component, inject, OnInit } from '@angular/core';
 import { Router, RouterOutlet } from '@angular/router';
@@ -28,10 +28,10 @@ interface IDashboardItems {
 })
 export class CoachPanel implements OnInit {
   private readonly _toastService = inject(MessageService);
-  private readonly _userService = inject(User);
+  private readonly _firebaseAuth = inject(FirebaseAuth);
   private readonly _router = inject(Router);
 
-  coach: IUserData | undefined = undefined;
+  coach: IAuthenticatedUser | undefined = undefined;
   drawerVisible = true;
 
   dashboardItems: IDashboardItems[] = [
@@ -44,7 +44,7 @@ export class CoachPanel implements OnInit {
   }
 
   private _getCoachData() {
-    this.coach = this._userService.getProfileData();
+    this.coach = this._firebaseAuth.getCurrentUser();
   }
 
   onSignOut() {

@@ -1,5 +1,5 @@
 import { IAthlete } from '@/models/IAthlete';
-import { IUserData } from '@/models/IUserData';
+import { IAuthenticatedUser } from '@/models/IUserData';
 import { UserAvatar } from '@/shared/components/user-avatar/user-avatar';
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { MessageService } from 'primeng/api';
@@ -32,7 +32,7 @@ export class Dashboard implements OnInit {
   private readonly _toastService = inject(MessageService);
   private readonly _dashboardFacade = inject(DashboardFacade);
 
-  coachData: IUserData | undefined;
+  coachData: IAuthenticatedUser | undefined;
 
   readonly athletes = signal<IAthlete[]>([]);
   readonly amoutOfAthletes = computed(() => this.athletes().length);

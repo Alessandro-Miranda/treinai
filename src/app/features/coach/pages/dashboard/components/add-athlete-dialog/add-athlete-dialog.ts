@@ -1,5 +1,5 @@
 import { auth } from '@/core/firebase/firebase.config';
-import { IAthleteInvitation } from '@/models/IAthleteInvitation';
+import { IAthleteInvitation } from '@/models/IAthlete';
 import { Firestore } from '@/services/firestore/firestore';
 import { Component, computed, inject, model, signal } from '@angular/core';
 import { FormBuilder, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';

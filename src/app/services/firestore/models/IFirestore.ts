@@ -8,7 +8,11 @@ export interface IAddDocumentParams<T extends DocumentData> {
 
 export interface IGetDocumentParams {
   collection: string;
-  collectionId: string;
+  documentId: string;
+}
+
+export interface IUpdateDocParams<T extends DocumentData> extends IGetDocumentParams {
+  data: T;
 }
 
 interface IQueryParam {

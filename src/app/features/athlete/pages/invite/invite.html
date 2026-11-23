@@ -1,0 +1,218 @@
+<main class="invite-page">
+  <header class="invite-page__brand">
+    <img
+      src="/images/logo-transparente.png"
+      alt="Treinaí"
+    />
+    <span>Treinaí</span>
+  </header>
+
+  @if (inviteDetail) {
+    <section
+      class="invite-card"
+      aria-labelledby="invite-title"
+    >
+      <div class="invite-card__intro">
+        <span class="invite-card__badge">
+          <i
+            class="pi pi-envelope"
+            aria-hidden="true"
+          ></i>
+          Você recebeu um convite
+        </span>
+
+        <div class="invite-card__heading">
+          <h1 id="invite-title">Sua jornada começa aqui</h1>
+          <p>Confirme seus dados e crie sua conta para aceitar o convite do seu treinador.</p>
+        </div>
+      </div>
+
+      <div class="invite-card__coach">
+        <div>
+          <span class="invite-card__coach-label">Seu treinador</span>
+          <app-user-avatar [avatarData]="coachDetail" />
+        </div>
+        <i
+          class="pi pi-check-circle"
+          aria-hidden="true"
+        ></i>
+      </div>
+
+      <p-divider />
+
+      <form
+        class="invite-form"
+        [formGroup]="inviteForm"
+        (ngSubmit)="onSubmit()"
+        novalidate
+      >
+        <div class="invite-form__heading">
+          <h2>Finalize seu cadastro</h2>
+          <p>Seu e-mail veio preenchido pelo convite e não pode ser alterado.</p>
+        </div>
+
+        <div class="invite-form__field">
+          <label for="invite-name">Nome completo</label>
+          <input
+            pInputText
+            id="invite-name"
+            variant="filled"
+            fluid
+            [formControl]="name"
+            [invalid]="isNameInvalid()"
+            autocomplete="name"
+            placeholder="Seu nome completo"
+            required
+          />
+          <app-invalid-field-message
+            [showMessage]="isNameInvalid() && name.hasError('required')"
+            message="O nome é obrigatório"
+          />
+          <app-invalid-field-message
+            [showMessage]="isNameInvalid() && name.hasError('minlength')"
+            message="O nome deve ter pelo menos 3 caracteres"
+          />
+        </div>
+
+        <div class="invite-form__field">
+          <label for="invite-email">E-mail do convite</label>
+          <input
+            pInputText
+            id="invite-email"
+            type="email"
+            variant="filled"
+            fluid
+            [formControl]="email"
+            [invalid]="isEmailInvalid()"
+            autocomplete="email"
+            readonly
+            aria-describedby="invite-email-help"
+          />
+          <small id="invite-email-help">Este e-mail está vinculado ao convite.</small>
+          <app-invalid-field-message
+            [showMessage]="isEmailInvalid() && email.hasError('required')"
+            message="O e-mail é obrigatório"
+          />
+          <app-invalid-field-message
+            [showMessage]="isEmailInvalid() && email.hasError('email')"
+            message="Informe um e-mail válido"
+          />
+        </div>
+
+        <div class="invite-form__field">
+          <label for="invite-password">Crie uma senha</label>
+          <p-icon-field>
+            <p-inputicon class="pi pi-lock" />
+            <input
+              pInputPassword
+              id="invite-password"
+              variant="filled"
+              fluid
+              [formControl]="password"
+              [invalid]="isPasswordInvalid()"
+              autocomplete="new-password"
+              placeholder="Digite uma senha"
+              required
+            />
+          </p-icon-field>
+          <app-invalid-field-message
+            [showMessage]="isPasswordInvalid() && password.hasError('required')"
+            message="A senha é obrigatória"
+          />
+          <app-invalid-field-message
+            [showMessage]="isPasswordInvalid() && password.hasError('minlength')"
+            message="A senha deve ter pelo menos 8 caracteres"
+          />
+        </div>
+
+        <div class="invite-form__field">
+          <label for="invite-password-confirm">Confirme sua senha</label>
+          <p-icon-field>
+            <p-inputicon class="pi pi-lock" />
+            <input
+              pInputPassword
+              id="invite-password-confirm"
+              variant="filled"
+              fluid
+              [formControl]="passwordConfirm"
+              [invalid]="isPasswordConfirmInvalid()"
+              autocomplete="new-password"
+              placeholder="Digite a senha novamente"
+              required
+            />
+          </p-icon-field>
+          <app-invalid-field-message
+            [showMessage]="isPasswordConfirmInvalid() && passwordConfirm.hasError('required')"
+            message="Confirme sua senha"
+          />
+          <app-invalid-field-message
+            [showMessage]="isPasswordConfirmInvalid() && passwordConfirm.hasError('minlength')"
+            message="A senha deve ter pelo menos 8 caracteres"
+          />
+          <app-invalid-field-message
+            [showMessage]="
+              isPasswordConfirmInvalid() &&
+              inviteForm.hasError('passwordNotMatch') &&
+              passwordConfirm.valid
+            "
+            message="As senhas devem ser iguais"
+          />
+        </div>
+
+        <button
+          pButton
+          type="submit"
+          class="invite-form__submit"
+        >
+          <i
+            class="pi pi-check"
+            aria-hidden="true"
+          ></i>
+          Aceitar convite e criar conta
+        </button>
+      </form>
+
+      <p class="invite-card__disclaimer">
+        Ao continuar, você aceitará o convite e criará sua conta no Treinaí.
+      </p>
+    </section>
+
+    <footer class="invite-page__footer">
+      <i
+        class="pi pi-shield"
+        aria-hidden="true"
+      ></i>
+      Seus dados são usados apenas para configurar sua conta.
+    </footer>
+  } @else if (isInviteLoading()) {
+    <section
+      class="invite-state"
+      role="status"
+      aria-live="polite"
+    >
+      <p-progress-spinner
+        [style]="{ width: '2.5rem', height: '2.5rem' }"
+        ariaLabel="Carregando convite"
+      />
+      <p>Carregando os dados do convite...</p>
+    </section>
+  } @else {
+    <section
+      class="invite-state invite-state--error"
+      role="alert"
+      aria-labelledby="invite-error-title"
+    >
+      <span class="invite-state__icon">
+        <i
+          class="pi pi-exclamation-triangle"
+          aria-hidden="true"
+        ></i>
+      </span>
+      <h1 id="invite-error-title">Não foi possível carregar o convite</h1>
+      <p>
+        O convite não existe, não está mais disponível ou seus dados estão incompletos. Confira o
+        link recebido e solicite um novo convite ao seu treinador, se necessário.
+      </p>
+    </section>
+  }
+</main>

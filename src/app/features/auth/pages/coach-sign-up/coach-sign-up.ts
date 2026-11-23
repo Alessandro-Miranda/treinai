@@ -1,4 +1,6 @@
 import { APP_PATHS } from '@/app.paths';
+import { FirebaseAuth } from '@/services/firebase-auth/firebase-auth';
+import { InvalidFieldMessage } from '@/shared/components/invalid-field-message/invalid-field-message';
 import { Component, inject } from '@angular/core';
 import {
   AbstractControl,
@@ -12,11 +14,9 @@ import { Router } from '@angular/router';
 import { MessageService } from 'primeng/api';
 import { ButtonDirective } from 'primeng/button';
 import { ToastModule } from 'primeng/toast';
-import { InvalidFieldMessage } from '../../components/form/invalid-field-message/invalid-field-message';
+import { ISignUpForm } from '../../../../services/firebase-auth/models/IAuthForm';
 import { PasswordField } from '../../components/form/password-field/password-field';
 import { TextField } from '../../components/form/text-field/text-field';
-import { ISignUpForm } from '../../models/IAuthForm';
-import { Auth } from '../../services/auth/auth';
 
 @Component({
   imports: [
@@ -35,7 +35,7 @@ import { Auth } from '../../services/auth/auth';
 export class CoachSignUp {
   private readonly _fb = inject(FormBuilder);
   private readonly _toastService = inject(MessageService);
-  private readonly _authService = inject(Auth);
+  private readonly _authService = inject(FirebaseAuth);
   private readonly _router = inject(Router);
 
   signUpForm = this._fb.group<ISignUpForm>(
