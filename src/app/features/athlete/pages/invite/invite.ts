@@ -54,14 +54,8 @@ export class Invite implements OnInit {
 
   readonly inviteForm = this._fb.group<ISignUpForm>(
     {
-      name: this._fb.nonNullable.control('Mariana Costa', [
-        Validators.required,
-        Validators.minLength(3),
-      ]),
-      email: this._fb.nonNullable.control('mariana.costa@email.com', [
-        Validators.required,
-        Validators.email,
-      ]),
+      name: this._fb.nonNullable.control('', [Validators.required, Validators.minLength(3)]),
+      email: this._fb.nonNullable.control('', [Validators.required, Validators.email]),
       password: this._fb.nonNullable.control('', [Validators.required, Validators.minLength(8)]),
       passwordConfirm: this._fb.nonNullable.control('', [
         Validators.required,
