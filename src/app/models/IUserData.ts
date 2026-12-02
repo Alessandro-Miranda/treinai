@@ -1,3 +1,8 @@
+export enum UserRole {
+  COACH = 'coach',
+  ATHLETE = 'athlete',
+}
+
 export interface IUserData {
   uid: string;
   name: string;

@@ -1,5 +1,6 @@
 import { APP_PATHS } from '@/app.paths';
 import { userAuthenticatedGuard } from '@/guards/auth/user-authenticated-guard';
+import { UserRole } from '@/models/IUserData';
 import { Routes } from '@angular/router';
 
 export const coachRoutes: Routes = [
@@ -13,6 +14,7 @@ export const coachRoutes: Routes = [
     canActivate: [userAuthenticatedGuard],
     data: {
       baseRoute: APP_PATHS.coach.base,
+      role: UserRole.COACH,
     },
     loadComponent: () => import('./pages/coach-panel/coach-panel').then((m) => m.CoachPanel),
     loadChildren: () =>
