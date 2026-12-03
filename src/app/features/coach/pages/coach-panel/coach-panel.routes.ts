@@ -10,4 +10,8 @@ export const coachPanelRoutes: Routes = [
     path: 'dashboard',
     loadComponent: () => import('../dashboard/dashboard').then((m) => m.Dashboard),
   },
+  {
+    path: 'alunos',
+    loadComponent: () => import('../athletes-list/athletes-list').then((m) => m.AthletesList),
+  },
 ];

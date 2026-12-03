@@ -24,12 +24,13 @@
       >
         <span class="coach-panel__section-label">Navegação</span>
 
-        @for (item of dashboardItems; track item.label) {
+        @for (item of dashBoardItems(); track item.label) {
           <button
             type="button"
             class="coach-panel__nav-item"
             [class.coach-panel__nav-item--active]="item.isActive"
             [pTooltip]="item.label"
+            (click)="onNavigateTo(item.href)"
           >
             <i
               class="pi {{ item.icon }}"
