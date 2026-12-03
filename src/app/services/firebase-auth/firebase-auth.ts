@@ -1,5 +1,5 @@
 import { auth } from '@/core/firebase/firebase.config';
-import { IAuthenticatedUser } from '@/models/IUserData';
+import { IAuthenticatedUser, IUserData, UserRole } from '@/models/IUserData';
 import { inject, Service } from '@angular/core';
 import { FirebaseError } from 'firebase/app';
 import {
@@ -11,7 +11,7 @@ import {
   User,
 } from 'firebase/auth';
 import { Firestore } from '../firestore/firestore';
-import { ISignInFormData, ISignUpFormData, UserType } from './models/IAuthForm';
+import { ISignInFormData, ISignUpFormData } from './models/IAuthForm';
 
 @Service()
 export class FirebaseAuth {
@@ -55,7 +55,7 @@ export class FirebaseAuth {
     });
   }
 
-  async createUserProfileOnFirestore(user: User, role: UserType) {
+  async createUserProfileOnFirestore(user: User, role: UserRole) {
     return this._firestoreService.addDocument({
       collection: 'users',
       collectionId: user.uid,
@@ -65,6 +65,21 @@ export class FirebaseAuth {
         role,
       },
     });
+  }
+
+  async createProfileIfNotExists(user: User, role: UserRole) {
+    const userData = await this._firestoreService.findOne<IUserData>({
+      collection: 'users',
+      queryParams: {
+        fieldPath: 'email',
+        operator: '==',
+        value: user.email,
+      },
+    });
+
+    if (userData) return;
+
+    return this.createUserProfileOnFirestore(user, role);
   }
 
   private async _updateUserDisplayName(user: User, userName: string) {

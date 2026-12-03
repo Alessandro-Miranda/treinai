@@ -1,12 +1,12 @@
 import { APP_PATHS } from '@/app.paths';
-import { IUserData } from '@/models/IUserData';
+import { UserRole } from '@/models/IUserData';
 import { FirebaseAuth } from '@/services/firebase-auth/firebase-auth';
+import { ISignInFormData } from '@/services/firebase-auth/models/IAuthForm';
 import { Firestore } from '@/services/firestore/firestore';
 import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { MessageService } from 'primeng/api';
 import { ToastModule } from 'primeng/toast';
-import { ISignInFormData } from '../../../../services/firebase-auth/models/IAuthForm';
 import { SignInForm } from '../../components/sign-in-form/sign-in-form';
 
 @Component({
@@ -40,9 +40,7 @@ export class CoachSignIn {
 
       if (!user) throw new Error('Sign-in error');
 
-      if (!(await this._userExists(user.email!))) {
-        await this._authService.createUserProfileOnFirestore(user, 'coach');
-      }
+      await this._authService.createProfileIfNotExists(user, UserRole.COACH);
 
       this._navigateToDashboard();
     } catch (err: unknown) {
@@ -53,19 +51,6 @@ export class CoachSignIn {
 
   onNavigateToSignUp(): void {
     void this._router.navigate([APP_PATHS.coach.base, APP_PATHS.signUp]);
-  }
-
-  private async _userExists(email: string): Promise<boolean> {
-    const user = await this._firestoreService.findOne<IUserData>({
-      collection: 'users',
-      queryParams: {
-        fieldPath: 'email',
-        operator: '==',
-        value: email,
-      },
-    });
-
-    return !!user;
   }
 
   private _showErrorMessage(error: unknown) {

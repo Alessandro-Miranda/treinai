@@ -1,3 +1,4 @@
+import { UserRole } from '@/models/IUserData';
 import { FormControl } from '@angular/forms';
 
 type FormValue<T> = {
@@ -16,7 +17,5 @@ export interface ISignUpForm {
   passwordConfirm: FormControl<string>;
 }
 
-export type UserType = 'coach' | 'athlete';
-
 export type ISignInFormData = FormValue<ISignInForm>;
-export type ISignUpFormData = FormValue<ISignUpForm> & { role: UserType };
+export type ISignUpFormData = FormValue<ISignUpForm> & { role: UserRole };
