@@ -10,52 +10,56 @@
   />
 
   <div class="overview">
-    <p-card
-      [header]="amoutOfAthletes().toString()"
-      subheader="Alunos ativos"
-    >
-      <ng-template #header>
-        <span class="overview__icon">
-          <i class="pi pi-users"></i>
-        </span>
-      </ng-template>
-    </p-card>
+    <h2>Visão geral</h2>
 
-    <!-- @todo: implementar lógica para saber os ciclos de treinos finalizados -->
-    <p-card
-      header="Em breve"
-      subheader="Convites pendentes"
-    >
-      <ng-template #header>
-        <span class="overview__icon">
-          <i class="pi pi-trophy"></i>
-        </span>
-      </ng-template>
-    </p-card>
+    <div class="overview__cards">
+      <p-card
+        [header]="amoutOfAthletes().toString()"
+        subheader="Alunos ativos"
+      >
+        <ng-template #header>
+          <span class="overview__icon">
+            <i class="pi pi-users"></i>
+          </span>
+        </ng-template>
+      </p-card>
 
-    <!-- @todo: Criar percentual de aderência aos treinos -->
-    <p-card
-      header="Em breve"
-      subheader="Aderência aos treinos"
-    >
-      <ng-template #header>
-        <span class="overview__icon">
-          <i class="pi pi-calendar"></i>
-        </span>
-      </ng-template>
-    </p-card>
+      <!-- @todo: implementar lógica para saber os ciclos de treinos finalizados -->
+      <p-card
+        header="Em breve"
+        subheader="Convites pendentes"
+      >
+        <ng-template #header>
+          <span class="overview__icon">
+            <i class="pi pi-trophy"></i>
+          </span>
+        </ng-template>
+      </p-card>
 
-    <!-- @todo: criar lógica do RPE/RPF médios dos treinos -->
-    <p-card
-      header="Em breve"
-      subheader="RPF média dos treinos"
-    >
-      <ng-template #header>
-        <span class="overview__icon">
-          <i class="pi pi-chart-bar"></i>
-        </span>
-      </ng-template>
-    </p-card>
+      <!-- @todo: Criar percentual de aderência aos treinos -->
+      <p-card
+        header="Em breve"
+        subheader="Aderência aos treinos"
+      >
+        <ng-template #header>
+          <span class="overview__icon">
+            <i class="pi pi-calendar"></i>
+          </span>
+        </ng-template>
+      </p-card>
+
+      <!-- @todo: criar lógica do RPE/RPF médios dos treinos -->
+      <p-card
+        header="Em breve"
+        subheader="RPF média dos treinos"
+      >
+        <ng-template #header>
+          <span class="overview__icon">
+            <i class="pi pi-chart-bar"></i>
+          </span>
+        </ng-template>
+      </p-card>
+    </div>
   </div>
 
   <div class="athletes-list">

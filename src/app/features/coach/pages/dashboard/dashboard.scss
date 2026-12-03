@@ -13,14 +13,21 @@
 
 /* Overview Section */
 .overview {
+  background: #fff;
+  padding: var(--ds-spacing-6);
+  margin-top: var(--ds-spacing-6);
+  border-radius: var(--ds-radius-sm);
+  border: 1px solid var(--ds-border);
+}
+
+.overview__cards {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--ds-content-gap);
-  margin-top: var(--ds-spacing-6);
+  margin-top: var(--ds-spacing-3);
 
   .p-card {
     --p-card-title-font-size: var(--ds-font-size-h2);
-    border: 1px solid var(--ds-border);
   }
 
   .p-card:nth-child(1),
@@ -71,6 +78,8 @@
 .athletes-list {
   margin-top: var(--ds-spacing-6);
   background-color: var(--ds-surface);
+  border-radius: var(--ds-radius-sm);
+  border: 1px solid var(--ds-border);
   padding: var(--ds-spacing-4);
 }
 
@@ -78,6 +87,7 @@
   display: flex;
   flex-direction: row;
   justify-content: space-between;
+  margin-bottom: var(--ds-spacing-4);
 }
 /* End of Athletes List */
 

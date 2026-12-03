@@ -1,7 +1,7 @@
 import { APP_PATHS } from '@/app.paths';
 import { IAthleteInvitation } from '@/models/IAthlete';
 import { ICoachAthleteBond } from '@/models/ICoachAthleteBond';
-import { IUserData } from '@/models/IUserData';
+import { IUserData, UserRole } from '@/models/IUserData';
 import { FirebaseAuth } from '@/services/firebase-auth/firebase-auth';
 import { ISignUpForm } from '@/services/firebase-auth/models/IAuthForm';
 import { Firestore } from '@/services/firestore/firestore';
@@ -128,7 +128,7 @@ export class Invite implements OnInit {
         email,
         name,
         password,
-        role: 'athlete',
+        role: UserRole.ATHLETE,
       });
 
       await Promise.all([

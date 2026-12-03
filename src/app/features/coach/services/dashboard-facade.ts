@@ -4,7 +4,7 @@ import { FirebaseAuth } from '@/services/firebase-auth/firebase-auth';
 import { Firestore } from '@/services/firestore/firestore';
 import { UserAvatarUtils } from '@/shared/utils/user-avatar';
 import { inject, Service } from '@angular/core';
-import { IRelationship } from '../models/IRelationship';
+import { ICoachAthleteBond } from '../models/ICoachAthleteBond';
 
 @Service()
 export class DashboardFacade {
@@ -24,8 +24,8 @@ export class DashboardFacade {
   }
 
   private async _findRelatedAthletes(coachId: string): Promise<string[]> {
-    const athletes = await this._firestoreService.findAll<IRelationship>({
-      collection: 'coach_athlete_relationship',
+    const athletes = await this._firestoreService.findAll<ICoachAthleteBond>({
+      collection: 'coach_athlete_bond',
       queryParams: {
         fieldPath: 'coachId',
         operator: '==',
@@ -38,7 +38,7 @@ export class DashboardFacade {
 
   private async _getAthletesData(ids: string[]): Promise<IAthlete[]> {
     const athletes = await this._firestoreService.findAll<IAthlete>({
-      collection: 'athlete',
+      collection: 'users',
       queryParams: {
         fieldPath: '__name__', // Using the document ID field to query by IDs
         operator: 'in',

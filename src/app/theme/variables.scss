@@ -83,3 +83,7 @@
   --ds-radius-2xl: 24px;
   --ds-radius-full: 999px;
 }
+
+body {
+  background-color: var(--ds-background);
+}

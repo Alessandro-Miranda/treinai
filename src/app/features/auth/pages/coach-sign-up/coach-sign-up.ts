@@ -1,4 +1,5 @@
 import { APP_PATHS } from '@/app.paths';
+import { UserRole } from '@/models/IUserData';
 import { FirebaseAuth } from '@/services/firebase-auth/firebase-auth';
 import { InvalidFieldMessage } from '@/shared/components/invalid-field-message/invalid-field-message';
 import { Component, inject } from '@angular/core';
@@ -99,7 +100,7 @@ export class CoachSignUp {
         email,
         name,
         password,
-        role: 'coach',
+        role: UserRole.COACH,
       });
 
       if (!user) throw new Error('Sign-up error');

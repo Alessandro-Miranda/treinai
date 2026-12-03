@@ -48,8 +48,9 @@ export class Dashboard implements OnInit {
 
   private async _getAthletes() {
     try {
+      console.log(this.coachData);
       const athletesList = await this._dashboardFacade.getAthletesList(this.coachData!.uid);
-
+      console.log(athletesList);
       if (!athletesList) return;
 
       this.athletes.set(athletesList);
