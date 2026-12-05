@@ -1,0 +1,29 @@
+<p-dataview
+  #dv
+  [value]="athletes()"
+>
+  <ng-template
+    #list
+    let-items
+  >
+    <div class="athletes-list__container">
+      @for (athlete of items; track athlete.uid; let first = $first) {
+        <button
+          class="athletes-list__item"
+          title="Ver treino do aluno"
+        >
+          <app-user-avatar [avatarData]="athlete" />
+
+          <p>
+            <span>Ver aluno</span>
+            <i class="pi pi-chevron-right"></i>
+          </p>
+        </button>
+      }
+    </div>
+  </ng-template>
+
+  <ng-template #emptymessage>
+    <app-add-athlete-banner bannerTitle="Ainda não tem alunos?" />
+  </ng-template>
+</p-dataview>

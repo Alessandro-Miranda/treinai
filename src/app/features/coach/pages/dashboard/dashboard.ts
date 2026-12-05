@@ -1,15 +1,16 @@
-import { IAthlete } from '@/models/IAthlete';
-import { IAuthenticatedUser } from '@/models/IUserData';
-import { UserAvatar } from '@/shared/components/user-avatar/user-avatar';
+import { APP_PATHS } from '@/app.paths';
+import { IUserData } from '@/models/IUserData';
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { Router } from '@angular/router';
 import { MessageService } from 'primeng/api';
 import { ButtonDirective } from 'primeng/button';
 import { CardModule } from 'primeng/card';
-import { DataViewModule } from 'primeng/dataview';
 import { SidebarModule } from 'primeng/sidebar';
 import { ToastModule } from 'primeng/toast';
 import { TooltipModule } from 'primeng/tooltip';
-import { DashboardFacade } from '../../services/dashboard-facade';
+import { AthleteList } from '../../components/athlete-list/athlete-list';
+import { AthletesList } from '../../services/athletes-list/athletes-list';
+import { Coach } from '../../services/coach/coach';
 import { AddAthleteBanner } from './components/add-athlete-banner/add-athlete-banner';
 
 @Component({
@@ -19,9 +20,8 @@ import { AddAthleteBanner } from './components/add-athlete-banner/add-athlete-ba
     ToastModule,
     TooltipModule,
     CardModule,
-    DataViewModule,
     AddAthleteBanner,
-    UserAvatar,
+    AthleteList,
   ],
   providers: [MessageService],
   selector: 'app-dashboard',
@@ -30,11 +30,13 @@ import { AddAthleteBanner } from './components/add-athlete-banner/add-athlete-ba
 })
 export class Dashboard implements OnInit {
   private readonly _toastService = inject(MessageService);
-  private readonly _dashboardFacade = inject(DashboardFacade);
+  private readonly _athletesList = inject(AthletesList);
+  private readonly _coachService = inject(Coach);
+  private readonly _router = inject(Router);
 
-  coachData: IAuthenticatedUser | undefined;
+  coachData: IUserData | undefined;
 
-  readonly athletes = signal<IAthlete[]>([]);
+  readonly athletes = signal<IUserData[]>([]);
   readonly amoutOfAthletes = computed(() => this.athletes().length);
 
   ngOnInit(): void {
@@ -43,14 +45,13 @@ export class Dashboard implements OnInit {
   }
 
   private _setProfileData() {
-    this.coachData = this._dashboardFacade.getCoachData();
+    this.coachData = this._coachService.getCoachData();
   }
 
   private async _getAthletes() {
     try {
-      console.log(this.coachData);
-      const athletesList = await this._dashboardFacade.getAthletesList(this.coachData!.uid);
-      console.log(athletesList);
+      const athletesList = await this._athletesList.getAthletesList(this.coachData!.uid);
+
       if (!athletesList) return;
 
       this.athletes.set(athletesList);
@@ -69,5 +70,9 @@ export class Dashboard implements OnInit {
       detail: message,
       severity: 'error',
     });
+  }
+
+  navigateToAtheletesList(): void {
+    void this._router.navigate([APP_PATHS.coach.alunos]);
   }
 }

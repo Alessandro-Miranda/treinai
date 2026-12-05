@@ -25,6 +25,7 @@ export class FirebaseAuth {
     return {
       uid: user.uid,
       name: user.displayName ?? '',
+      email: user.email ?? '',
       profilePicture: user.photoURL || undefined,
     };
   }

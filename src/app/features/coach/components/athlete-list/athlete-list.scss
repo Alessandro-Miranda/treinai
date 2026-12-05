@@ -1,0 +1,47 @@
+.athletes-list__container {
+  background-color: var(--ds-background);
+  border-radius: var(--ds-radius-sm);
+  border: 1px solid var(--ds-border);
+  padding: var(--ds-spacing-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-spacing-4);
+}
+
+.athletes-list__item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  text-align: left;
+  height: 100%;
+
+  &:not(:first-of-type) {
+    border-top: 1px solid var(--ds-border);
+    padding-top: var(--ds-spacing-4);
+  }
+
+  &:hover {
+    cursor: pointer;
+  }
+
+  p {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--ds-spacing-3);
+    width: max-content;
+    color: var(--ds-text-secondary);
+    font-size: var(--ds-font-size-caption);
+
+    span {
+      display: block;
+      width: max-content;
+    }
+  }
+}

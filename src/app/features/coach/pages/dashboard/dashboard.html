@@ -68,31 +68,14 @@
       <button
         pButton
         variant="link"
+        (click)="navigateToAtheletesList()"
       >
         Ver todos
         <i class="pi pi-arrow-right"></i>
       </button>
     </div>
 
-    <p-dataview
-      #dv
-      [value]="athletes()"
-    >
-      <ng-template
-        #list
-        let-items
-      >
-        <div>
-          @for (athlete of items; track athlete.uid; let first = $first) {
-            <app-user-avatar [avatarData]="athlete" />
-          }
-        </div>
-      </ng-template>
-
-      <ng-template #emptymessage>
-        <app-add-athlete-banner bannerTitle="Ainda não tem alunos?" />
-      </ng-template>
-    </p-dataview>
+    <app-athlete-list [athletes]="athletes()" />
   </div>
 </div>
 

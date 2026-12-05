@@ -1,21 +1,14 @@
-import { IAthlete } from '@/models/IAthlete';
-import { IAuthenticatedUser } from '@/models/IUserData';
-import { FirebaseAuth } from '@/services/firebase-auth/firebase-auth';
+import { ICoachAthleteBond } from '@/models/ICoachAthleteBond';
+import { IUserData } from '@/models/IUserData';
 import { Firestore } from '@/services/firestore/firestore';
 import { UserAvatarUtils } from '@/shared/utils/user-avatar';
 import { inject, Service } from '@angular/core';
-import { ICoachAthleteBond } from '../models/ICoachAthleteBond';
 
 @Service()
-export class DashboardFacade {
+export class AthletesList {
   private readonly _firestoreService = inject(Firestore);
-  private readonly _firebaseAuth = inject(FirebaseAuth);
 
-  getCoachData(): IAuthenticatedUser | undefined {
-    return this._firebaseAuth.getCurrentUser();
-  }
-
-  async getAthletesList(coachId: string): Promise<IAthlete[] | undefined> {
+  async getAthletesList(coachId: string): Promise<IUserData[] | undefined> {
     const relatedAthletesIds = await this._findRelatedAthletes(coachId);
 
     if (!relatedAthletesIds.length) return;
@@ -36,8 +29,8 @@ export class DashboardFacade {
     return athletes.map((athlete) => athlete.athleteId);
   }
 
-  private async _getAthletesData(ids: string[]): Promise<IAthlete[]> {
-    const athletes = await this._firestoreService.findAll<IAthlete>({
+  private async _getAthletesData(ids: string[]): Promise<IUserData[]> {
+    const athletes = await this._firestoreService.findAll<IUserData>({
       collection: 'users',
       queryParams: {
         fieldPath: '__name__', // Using the document ID field to query by IDs

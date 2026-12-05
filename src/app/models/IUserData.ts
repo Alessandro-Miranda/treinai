@@ -3,15 +3,13 @@ export enum UserRole {
   ATHLETE = 'athlete',
 }
 
-export interface IUserData {
-  uid: string;
-  name: string;
-  description: string;
-  role: 'coach' | 'athlete';
-}
-
 export interface IAuthenticatedUser {
   uid: string;
   name: string;
+  email: string;
   profilePicture?: string;
+}
+
+export interface IUserData extends IAuthenticatedUser {
+  role: 'coach' | 'athlete';
 }

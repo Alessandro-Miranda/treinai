@@ -1,12 +1,12 @@
 import { TestBed } from '@angular/core/testing';
-import { DashboardFacade } from './dashboard-facade';
+import { AthletesList } from './athletes-list';
 
-describe('DashboardFacade', () => {
-  let service: DashboardFacade;
+describe('AthletesList', () => {
+  let service: AthletesList;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(DashboardFacade);
+    service = TestBed.inject(AthletesList);
   });
 
   it('should be created', () => {

@@ -1,1 +1,59 @@
-<p>athletes-list works!</p>
+<main class="athletes-page">
+  <header class="athletes-page__header">
+    <div>
+      <span class="athletes-page__eyebrow">Painel do professor</span>
+      <h1>Seus alunos</h1>
+      <p>Acompanhe os alunos vinculados à sua conta.</p>
+    </div>
+
+    <a
+      pButton
+      variant="outlined"
+      severity="secondary"
+      [routerLink]="dashboardRoute"
+    >
+      <i
+        class="pi pi-arrow-left"
+        aria-hidden="true"
+      ></i>
+      Voltar ao dashboard
+    </a>
+  </header>
+
+  <section
+    class="athletes-page__list"
+    aria-labelledby="athletes-list-title"
+  >
+    <div class="athletes-page__list-header">
+      <div>
+        <h2 id="athletes-list-title">Lista de alunos</h2>
+        <p>Alunos ativos vinculados ao seu perfil.</p>
+      </div>
+      <span class="athletes-page__count">
+        <i
+          class="pi pi-users"
+          aria-hidden="true"
+        ></i>
+        {{ athletes().length }}
+      </span>
+    </div>
+
+    @if (isLoading()) {
+      <div
+        class="athletes-page__loading"
+        role="status"
+        aria-live="polite"
+      >
+        <p-progress-spinner
+          [style]="{ width: '2rem', height: '2rem' }"
+          ariaLabel="Carregando alunos"
+        />
+        <span>Carregando alunos...</span>
+      </div>
+    } @else {
+      <app-athlete-list [athletes]="athletes()" />
+    }
+  </section>
+</main>
+
+<p-toast />
