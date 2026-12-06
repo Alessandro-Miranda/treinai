@@ -5,7 +5,7 @@ import { UserAvatarUtils } from '@/shared/utils/user-avatar';
 import { inject, Service } from '@angular/core';
 
 @Service()
-export class AthletesList {
+export class AthletesListData {
   private readonly _firestoreService = inject(Firestore);
 
   async getAthletesList(coachId: string): Promise<IUserData[] | undefined> {

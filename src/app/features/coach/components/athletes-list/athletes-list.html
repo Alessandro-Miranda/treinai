@@ -11,6 +11,7 @@
         <button
           class="athletes-list__item"
           title="Ver treino do aluno"
+          (click)="onSeeAthleteDetails(athlete.uid)"
         >
           <app-user-avatar [avatarData]="athlete" />
 

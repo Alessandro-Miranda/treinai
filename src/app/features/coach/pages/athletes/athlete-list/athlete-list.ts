@@ -6,19 +6,19 @@ import { MessageService } from 'primeng/api';
 import { ButtonDirective } from 'primeng/button';
 import { ProgressSpinner } from 'primeng/progressspinner';
 import { Toast } from 'primeng/toast';
-import { AthleteList } from '../../components/athlete-list/athlete-list';
-import { AthletesList as AthletesListService } from '../../services/athletes-list/athletes-list';
-import { Coach } from '../../services/coach/coach';
+import { AthletesList } from '../../../components/athletes-list/athletes-list';
+import { AthletesListData } from '../../../services/athletes-list-data/athletes-list-data';
+import { Coach } from '../../../services/coach/coach';
 
 @Component({
-  imports: [AthleteList, ButtonDirective, ProgressSpinner, RouterLink, Toast],
+  imports: [AthletesList, ButtonDirective, ProgressSpinner, RouterLink, Toast],
   providers: [MessageService],
-  selector: 'app-athletes-list',
-  styleUrl: './athletes-list.scss',
-  templateUrl: './athletes-list.html',
+  selector: 'app-athlete-list',
+  styleUrl: './athlete-list.scss',
+  templateUrl: './athlete-list.html',
 })
-export class AthletesList implements OnInit {
-  private readonly _athletesListService = inject(AthletesListService);
+export class AthleteList implements OnInit {
+  private readonly _athletesListService = inject(AthletesListData);
   private readonly _coachService = inject(Coach);
   private readonly _toast = inject(MessageService);
 

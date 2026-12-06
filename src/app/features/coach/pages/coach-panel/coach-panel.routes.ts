@@ -12,6 +12,11 @@ export const coachPanelRoutes: Routes = [
   },
   {
     path: 'alunos',
-    loadComponent: () => import('../athletes-list/athletes-list').then((m) => m.AthletesList),
+    loadComponent: () => import('../athletes/athlete-list/athlete-list').then((m) => m.AthleteList),
+  },
+  {
+    path: 'alunos/:id',
+    loadComponent: () =>
+      import('../athletes/athlete-details/athlete-details').then((m) => m.AthleteDetails),
   },
 ];

@@ -8,8 +8,8 @@ import { CardModule } from 'primeng/card';
 import { SidebarModule } from 'primeng/sidebar';
 import { ToastModule } from 'primeng/toast';
 import { TooltipModule } from 'primeng/tooltip';
-import { AthleteList } from '../../components/athlete-list/athlete-list';
-import { AthletesList } from '../../services/athletes-list/athletes-list';
+import { AthletesList } from '../../components/athletes-list/athletes-list';
+import { AthletesListData } from '../../services/athletes-list-data/athletes-list-data';
 import { Coach } from '../../services/coach/coach';
 import { AddAthleteBanner } from './components/add-athlete-banner/add-athlete-banner';
 
@@ -21,7 +21,7 @@ import { AddAthleteBanner } from './components/add-athlete-banner/add-athlete-ba
     TooltipModule,
     CardModule,
     AddAthleteBanner,
-    AthleteList,
+    AthletesList,
   ],
   providers: [MessageService],
   selector: 'app-dashboard',
@@ -30,7 +30,7 @@ import { AddAthleteBanner } from './components/add-athlete-banner/add-athlete-ba
 })
 export class Dashboard implements OnInit {
   private readonly _toastService = inject(MessageService);
-  private readonly _athletesList = inject(AthletesList);
+  private readonly _athletesList = inject(AthletesListData);
   private readonly _coachService = inject(Coach);
   private readonly _router = inject(Router);
 
